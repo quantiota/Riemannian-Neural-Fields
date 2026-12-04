@@ -77,23 +77,21 @@ This could impact:
 
 | Library         | Role / Purpose                                                                                                                                                                                                                                            |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`pydec`**     | Core library for **Discrete Exterior Calculus (DEC)**. Used to represent the neural field as a simplicial complex, compute discrete differential forms (entropy gradients, cochains), and calculate **discrete geodesics** via weighted graph operations. |
+| **`pydec`**     | Core library for **Discrete Exterior Calculus (DEC)**. Used to represent the neural field as a simplicial complex, compute discrete differential forms (entropy gradients, cochains), and the edges on which the **discrete geodesics** are computed with Dijkstra's algorithm. |
 | **`FEniCS`**    | Handles **finite element method (FEM)** operations for computing the **entropy field** and its gradient ($\nabla h$). Provides continuous interpolation and Jacobian-based mesh operations.                                                                 |
-| **`torchmanifolds`** | Provides **PyTorch-native Riemannian manifold support**, including metric-aware operations, geodesic updates, and curvature-consistent tensor computations integrated directly into the learning loop.                                                    
 | **`noise`**     | Generates **Simplex noise** to create realistic neuron density fields ($\large \rho$), introducing biological variability.                                                                                                                                      |
-| **`PyTorch`**   | Performs **tensor computations** (elementwise ⊙, outer products ⊗, matrix operations) for SKA update equations like (Z⊙D′⊗X). Used for time-stepped entropy and weight updates.                                                                           |
+| **`PyTorch`**   | Computes the **Riemannian metric** and performs **tensor computations** (elementwise ⊙, outer products ⊗, matrix operations) for SKA update equations like (Z⊙D′⊗X). Used for time-stepped entropy and weight updates.                                                                           |
 
 
 
 #### **Key Insight**
 
- The implementation **requires all five libraries** — no single one can replace the others.
+ The implementation **requires all four libraries** — no single one can replace the others.
 
  * `pydec` provides discrete geometry (geodesic & mesh topology).
  * `FEniCS` provides continuous FEM interpolation and gradients.
- * `torchmanifolds` defines the Riemannian metric and curvature operations.
  * `noise` generates spatial heterogeneity (ρ fields).
- * `torch` handles numerical SKA tensor updates.
+ * `torch` computes the Riemannian metric and handles numerical SKA tensor updates.
 
 
 
