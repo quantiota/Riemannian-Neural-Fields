@@ -55,6 +55,14 @@ def make_field(node, value, shape=SHAPE):
     return h, mesh, V, S, n0
 
 
+def field_from_values(mesh, values):
+    """The FEniCS field h_h on `mesh` with the value H_n at every node n (values in the pydec node order)."""
+    P1 = dolfin.FunctionSpace(mesh, "P", 1)
+    h = dolfin.Function(P1)
+    h.vector()[dolfin.vertex_to_dof_map(P1)] = np.asarray(values, float)
+    return h
+
+
 if __name__ == "__main__":
     node = tuple(int(v) for v in sys.argv[1:4]) if len(sys.argv) >= 4 else (7, 7, 7)
     value = float(sys.argv[4]) if len(sys.argv) >= 5 else 1.0
