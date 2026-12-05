@@ -1,6 +1,6 @@
 # Riemannian Neural Fields: the videos
 
-Thirteen short videos (1920×1080, with music), from the foundations of SKA to the numerical computation of the
+Fourteen short videos (1920×1080, with music), from the foundations of SKA to the numerical computation of the
 Riemannian Neural Field. Click a thumbnail to open the video.
 
 ### 1. The Trilogy
@@ -100,6 +100,14 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 <a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/RNFEntropyGradient_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/RNFEntropyGradient.jpg" alt="Numerical Computation of Spatial Entropy Gradient" width="480"></a>
 
 `RNFEntropyGradient_with_music.mp4` · 2:30
+
+### 14. The Entropy Gradient in Code
+
+*FEniCS computes the gradient on each tetrahedron, the mesh recovers it at each node*
+
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/RNFGradientCode_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/RNFGradientCode.jpg" alt="The Entropy Gradient in Code" width="480"></a>
+
+`RNFGradientCode_with_music.mp4` · 1:19
 
 ---
 
