@@ -103,12 +103,11 @@ These libraries together bridge **information geometry**, **finite element simul
 ### Repository Contents
 This repository provides:
 - Conceptual overview of the SKA Riemannian Neural Field paradigm  
+- Prototype scripts for the mesh and the scalar field (`scripts/mesh/`): the pydec mesh and the FEniCS field in 3D, with their checks  
 - Reference implementation structure (to be released separately)  
 - Visualization framework outline for entropy, neuron density, and knowledge evolution  
 - Research roadmap and references to ongoing work
 
-No equations or proprietary algorithms are included here.  
-For mathematical derivations and the complete theoretical background, see the forthcoming paper:
 
 > *Bouarfa Mahi (2026). “Structured Knowledge Accumulation: Geodesic Learning Paths and Architecture Discovery in Riemannian Neural Fields.”*
 
