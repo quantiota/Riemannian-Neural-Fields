@@ -5,7 +5,7 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 ### 1. The Trilogy
 
-<a href="SKATrilogyVideo_with_music.mp4"><img src="thumbnails/SKATrilogyVideo.jpg" alt="The Trilogy" width="480"></a>
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/SKATrilogyVideo_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/SKATrilogyVideo.jpg" alt="The Trilogy" width="480"></a>
 
 `SKATrilogyVideo_with_music.mp4` · 2:52
 
@@ -13,7 +13,7 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 *Unifying Physics, Cognition, and Artificial Intelligence*
 
-<a href="ThreeLawsVideo_with_music.mp4"><img src="thumbnails/ThreeLawsVideo.jpg" alt="The Three Laws of Intelligence" width="480"></a>
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/ThreeLawsVideo_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/ThreeLawsVideo.jpg" alt="The Three Laws of Intelligence" width="480"></a>
 
 `ThreeLawsVideo_with_music.mp4` · 2:30
 
@@ -21,13 +21,13 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 *Why Human Intelligence is Probabilistic, Not Deterministic*
 
-<a href="FridgeCaseVideo_with_music.mp4"><img src="thumbnails/FridgeCaseVideo.jpg" alt="The Fridge Case" width="480"></a>
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/FridgeCaseVideo_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/FridgeCaseVideo.jpg" alt="The Fridge Case" width="480"></a>
 
 `FridgeCaseVideo_with_music.mp4` · 2:20
 
 ### 4. SKA Entropy as a Local Field
 
-<a href="SKAEntropyVideo_with_music.mp4"><img src="thumbnails/SKAEntropyVideo.jpg" alt="SKA Entropy as a Local Field" width="480"></a>
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/SKAEntropyVideo_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/SKAEntropyVideo.jpg" alt="SKA Entropy as a Local Field" width="480"></a>
 
 `SKAEntropyVideo_with_music.mp4` · 1:53
 
@@ -35,7 +35,7 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 *the entropy contains the computational substrate*
 
-<a href="SKAEntropy_with_music.mp4"><img src="thumbnails/SKAEntropy.jpg" alt="The Entropy Is the Machine Learning" width="480"></a>
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/SKAEntropy_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/SKAEntropy.jpg" alt="The Entropy Is the Machine Learning" width="480"></a>
 
 `SKAEntropy_with_music.mp4` · 1:36
 
@@ -43,7 +43,7 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 *the entropy is an action*
 
-<a href="SKALagrangian_with_music.mp4"><img src="thumbnails/SKALagrangian.jpg" alt="Entropy Is the Time Integral of the Lagrangian" width="480"></a>
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/SKALagrangian_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/SKALagrangian.jpg" alt="Entropy Is the Time Integral of the Lagrangian" width="480"></a>
 
 `SKALagrangian_with_music.mp4` · 1:53
 
@@ -51,7 +51,7 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 *in a layered network a shortest path cannot be defined*
 
-<a href="SKALayered_with_music.mp4"><img src="thumbnails/SKALayered.jpg" alt="Why the Riemannian Neural Field Is Mandatory" width="480"></a>
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/SKALayered_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/SKALayered.jpg" alt="Why the Riemannian Neural Field Is Mandatory" width="480"></a>
 
 `SKALayered_with_music.mp4` · 1:41
 
@@ -59,7 +59,7 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 *the entropy becomes a field and its gradient gives the geometry*
 
-<a href="SKARNF_with_music.mp4"><img src="thumbnails/SKARNF.jpg" alt="Knowledge Finds Its Own Path" width="480"></a>
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/SKARNF_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/SKARNF.jpg" alt="Knowledge Finds Its Own Path" width="480"></a>
 
 `SKARNF_with_music.mp4` · 2:16
 
@@ -67,13 +67,13 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 *the learning process includes the architecture discovery*
 
-<a href="SKAPath_with_music.mp4"><img src="thumbnails/SKAPath.jpg" alt="One Learning Process, Two Regimes" width="480"></a>
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/SKAPath_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/SKAPath.jpg" alt="One Learning Process, Two Regimes" width="480"></a>
 
 `SKAPath_with_music.mp4` · 1:45
 
 ### 10. Geodesic Learning Paths
 
-<a href="SKAMesh_with_music.mp4"><img src="thumbnails/SKAMesh.jpg" alt="Geodesic Learning Paths" width="480"></a>
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/SKAMesh_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/SKAMesh.jpg" alt="Geodesic Learning Paths" width="480"></a>
 
 `SKAMesh_with_music.mp4` · 2:47
 
@@ -81,7 +81,7 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 *the entropy contains the neuron density*
 
-<a href="RNFNumericalFoundations_with_music.mp4"><img src="thumbnails/RNFNumericalFoundations.jpg" alt="Numerical Foundations of Riemannian Neural Fields" width="480"></a>
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/RNFNumericalFoundations_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/RNFNumericalFoundations.jpg" alt="Numerical Foundations of Riemannian Neural Fields" width="480"></a>
 
 `RNFNumericalFoundations_with_music.mp4` · 3:30
 
@@ -89,7 +89,7 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 *Element-wise Gradient Computation and Nodal Gradient Recovery*
 
-<a href="RNFEntropyGradient_with_music.mp4"><img src="thumbnails/RNFEntropyGradient.jpg" alt="Numerical Computation of Spatial Entropy Gradient" width="480"></a>
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/RNFEntropyGradient_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/RNFEntropyGradient.jpg" alt="Numerical Computation of Spatial Entropy Gradient" width="480"></a>
 
 `RNFEntropyGradient_with_music.mp4` · 2:30
 
