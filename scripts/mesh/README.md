@@ -59,6 +59,18 @@ Requires legacy FEniCS (dolfin 2019.2, Debian package `fenics`) and the original
 | 4 | along an edge from the node, $h_h$ falls linearly: 1, 0.75, 0.5, 0.25, 0 | ✓ |
 | 5 | FEniCS integral $\int h_h\,dV = H \times 4 / 4$ (volume of the 24 tetrahedra / 4) | 1.000000 ✓ |
 
+## Results
+
+**The slice** through the node (`scalar_field.py`): $h_h$ on the plane $z = 7$, with the mesh lines and the Kuhn
+diagonals of the plane; the null entropy in dark blue.
+
+<img src="https://quantiota.github.io/Riemannian-Neural-Fields/scripts/mesh/scalar_field_slice.png" alt="The scalar field on the plane z = 7" width="560">
+
+**The rotation** (`support_rotation.py`): the region where $h_h \neq 0$, the 24 tetrahedra around the node; the null
+entropy is transparent. Click to play.
+
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/scripts/mesh/support_rotation.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/scripts/mesh/support_rotation.jpg" alt="The region where the entropy is not null, rotating" width="640"></a>
+
 ## Limits
 
 - **The field is 3D only:** FEniCS cells stop at tetrahedra. The mesh itself is built in 4D and 5D.
