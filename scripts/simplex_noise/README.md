@@ -62,6 +62,40 @@ Coherent density fields in 3D, 4D, and 5D — while most high-dimensional constr
 
 This is not a trivial choice. It **enables** the framework's dimensional generality.
 
+## The Scripts
+
+| File | Provides |
+|------|----------|
+| `3D_density.py`, `4D_density.py`, `5D_density.py` | The neuron density at the nodes: 15 nodes per axis, neurons per cell, with figures in `density_xd_results/` |
+| `3D_density_continuous.py`, `4D_density_continuous.py`, `5D_density_continuous.py` | The same density at any point r (in mm): `continuous_density(x, y, z, ...)` |
+| `density_gradient.py` | The density gradient ∇ρ at every node, in 3D, 4D or 5D |
+
+All densities: n(r) = base · (1 + 0.5 · snoise(r)) · s^D neurons per cell, s = 0.1 mm, 4 octaves, persistence 0.5, lacunarity 2.
+
+## The Density Gradient
+
+The derivative of the continuous density, a centred difference with a step δ = 1/64 cell:
+
+(∇ρ)_i = [ n(r + δ e_i) − n(r − δ e_i) ] / 2δ
+
+e_i is the unit vector along the axis i. Positions and the step are in cells (node spacings, 1.5/14 mm), so ∇ρ is in neurons per cell, per cell.
+
+    python density_gradient.py 3    # density_gradient_3d.npz (n, grad): a few seconds
+    python density_gradient.py 4    # density_gradient_4d.npz: about 10 seconds
+    python density_gradient.py 5    # density_gradient_5d.npz: about 2 minutes
+
+Checks printed by the script:
+
+| | 3D | 4D | 5D |
+|---|---|---|---|
+| 1. the continuous density at the nodes = the node script | 1.8e-5 | 1.5e-5 | 1.3e-5 |
+| 2. with δ = 1 cell, the formula gives `np.gradient` of the node values | 7.7e-6 | 8.2e-6 | 8.3e-6 |
+
+Differences in neurons per cell (1) and neurons per cell, per cell (2): float32 rounding of the node scripts.
+
+The choice of the derivative and of the step is explained in the video *The Density Gradient*:
+https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/RNFDensityGradient_with_music.mp4
+
 ## Reference
 
 Perlin, K. (2002). "Improving Noise." SIGGRAPH 2002.
