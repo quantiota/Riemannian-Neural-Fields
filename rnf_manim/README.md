@@ -1,6 +1,6 @@
 # Riemannian Neural Fields: the videos
 
-Fifteen short videos (1920×1080, with music), from the foundations of SKA to the numerical computation of the
+Sixteen short videos (1920×1080, with music), from the foundations of SKA to the numerical computation of the
 Riemannian Neural Field. Click a thumbnail to open the video.
 
 ### 1. The Trilogy
@@ -116,6 +116,14 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 <a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/RNFDensityGradient_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/RNFDensityGradient.jpg" alt="The Density Gradient" width="480"></a>
 
 `RNFDensityGradient_with_music.mp4` · 1:56
+
+### 16. The Density Gradient in Code
+
+*The continuous density and its gradient, in 3D, 4D and 5D*
+
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/RNFDensityGradientCode_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/RNFDensityGradientCode.jpg" alt="The Density Gradient in Code" width="480"></a>
+
+`RNFDensityGradientCode_with_music.mp4` · 1:29
 
 ---
 
