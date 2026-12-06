@@ -14,7 +14,7 @@ from noise import snoise4
 
 def generate_4d_density_field(grid_size=(15, 15, 15, 15), base_density=1000000, 
                              density_variation=0.5, scale=0.1, 
-                             octaves=4, persistence=0.5, lacunarity=2.0):
+                             octaves=1, persistence=0.5, lacunarity=2.0):
     """
     Generate a 4D neuron density field using Simplex noise.
 
@@ -168,7 +168,7 @@ def main():
     base_density = 1000000  # 1 million neurons per mm^4
     density_variation = 0.5
     scale = 0.1
-    octaves = 4
+    octaves = 1
     persistence = 0.5
     lacunarity = 2.0
     

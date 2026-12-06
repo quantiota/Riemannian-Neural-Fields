@@ -13,7 +13,7 @@ from noise import snoise3
 
 def generate_3d_density_field(grid_size=(15, 15, 15), base_density=100000, 
                              density_variation=0.5, scale=0.1, 
-                             octaves=4, persistence=0.5, lacunarity=2.0):
+                             octaves=1, persistence=0.5, lacunarity=2.0):
     """
     Generate a 3D neuron density field using Simplex noise.
 
@@ -165,7 +165,7 @@ def main():
     base_density = 100000
     density_variation = 0.5
     scale = 0.1
-    octaves = 4
+    octaves = 1
     persistence = 0.5
     lacunarity = 2.0
     

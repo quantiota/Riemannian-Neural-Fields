@@ -115,7 +115,7 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 <a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/RNFDensityGradient_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/RNFDensityGradient.jpg" alt="The Density Gradient" width="480"></a>
 
-`RNFDensityGradient_with_music.mp4` · 1:54
+`RNFDensityGradient_with_music.mp4` · 1:56
 
 ---
 

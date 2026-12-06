@@ -10,7 +10,7 @@ from noise import snoise4
 
 
 def continuous_density(x, y, z, w, base_density=1000000, density_variation=0.5, scale=0.1,
-                       octaves=4, persistence=0.5, lacunarity=2.0):
+                       octaves=1, persistence=0.5, lacunarity=2.0):
     """Neurons per cell at the point (x, y, z, w) in mm (base_density in neurons per mm^4, scale: the cell side in mm)."""
     noise_val = snoise4(x, y, z, w, octaves=octaves, persistence=persistence, lacunarity=lacunarity)
     return base_density * (1 + density_variation * noise_val) * scale ** 4

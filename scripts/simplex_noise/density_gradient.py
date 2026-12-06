@@ -4,9 +4,10 @@ The density gradient at every node, in 3D, 4D or 5D: the numerical derivative of
 4D_density.py, 5D_density.py at any point) (Paper III, 3.2; 7.7: "density gradients from the noise-generated field").
 
     n(r) = base * (1 + variation * snoise(r)) * s^D                          the continuous density, neurons per cell
-    (grad rho)_i = [ n(r + delta e_i) - n(r - delta e_i) ] / (2 delta)        centred difference, delta = 1/64 cell
+    (grad rho)_i = [ n(r + delta e_i) - n(r - delta e_i) ] / (2 delta)        centred difference, delta = 1 cell
 
-e_i is the unit vector along the axis i. The nodes are those of the density scripts: 15 per axis at
+e_i is the unit vector along the axis i. With delta = 1 cell the two points are the neighbouring nodes; at the border
+nodes the continuous density one cell outside the cube is used, so the difference stays centred. The nodes are those of the density scripts: 15 per axis at
 linspace(0, 15 * s, 15) mm (a spacing of 1.5/14 mm), s = 0.1 mm; the default parameters of the continuous files are
 theirs. The step is counted in cells (node spacings), so the gradient is in neurons per cell, per cell.
 
@@ -14,8 +15,8 @@ theirs. The step is counted in cells (node spacings), so the gradient is in neur
     python density_gradient.py 4        ->  density_gradient_4d.npz
     python density_gradient.py 5        ->  density_gradient_5d.npz   (about 2 minutes)
 
-Checks: 1. n(r) at the nodes = the values of the density script; 2. with delta = 1 cell, the formula gives the
-neighbouring-cell difference (np.gradient) at the interior nodes.
+Checks: 1. n(r) at the nodes = the values of the density script; 2. at the interior nodes, the gradient = the
+neighbouring-node difference of the node values (np.gradient, method A).
 
 Runs with /opt/venv (noise: the fork Kacper-W-Kozdon/noise@simplex5d, for snoise5).
 """
@@ -25,7 +26,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 N, SCALE = 15, 0.1                                                         # nodes per axis, cell side (mm)
 DX = N * SCALE / (N - 1)                                                  # node spacing of linspace(0, N * s, N), mm
-DELTA = 1 / 64                                                            # the step, in cells
+DELTA = 1                                                                 # the step, in cells
 
 
 def load(name):
@@ -61,7 +62,7 @@ def script_density(D):
 if __name__ == "__main__":
     D = int(sys.argv[1]) if len(sys.argv) > 1 else 3
     assert D in (3, 4, 5), "the dimension is 3, 4 or 5"
-    print(f"{D}D: {N ** D} nodes, step delta = 1/{round(1 / DELTA)} cell")
+    print(f"{D}D: {N ** D} nodes, step delta = {DELTA:g} cell")
     n = script_density(D)
     grad = density_gradient(D)
     ok = True
@@ -72,13 +73,10 @@ if __name__ == "__main__":
     print(f"1. {D}D_density_continuous.py at the nodes = {D}D_density.py: max difference {err:.1e} neurons per cell (of {n.min():.0f} to {n.max():.0f})")
     ok &= err < 1e-3
 
-    # 2. the formula: with delta = 1 cell, the neighbouring-cell difference (np.gradient) at the interior nodes
+    # 2. at the interior nodes, the gradient = the neighbouring-node difference of the node values (np.gradient)
     inner = (slice(1, -1),) * D
-    sample = list(itertools.islice(itertools.product(range(1, N - 1), repeat=D), 0, None, max(1, (N - 2) ** D // 2000)))
-    g1 = np.array([[(n_at(D, np.add(p, np.eye(D)[i])) - n_at(D, np.subtract(p, np.eye(D)[i]))) / 2 for i in range(D)] for p in sample])
-    gA = np.stack(np.gradient(n), axis=-1)[tuple(np.array(sample).T)]
-    err2 = np.abs(g1 - gA).max()
-    print(f"2. delta = 1 cell gives np.gradient of the node values ({len(sample)} interior nodes): max difference {err2:.1e}")
+    err2 = np.abs(grad[inner] - np.stack(np.gradient(n), axis=-1)[inner]).max()
+    print(f"2. the gradient at the {(N - 2) ** D} interior nodes = np.gradient of the node values: max difference {err2:.1e}")
     ok &= err2 < 1e-3
 
     out = os.path.join(HERE, f"density_gradient_{D}d.npz")
