@@ -1,6 +1,6 @@
 # Riemannian Neural Fields: the videos
 
-Sixteen short videos (1920×1080, with music), from the foundations of SKA to the numerical computation of the
+Seventeen short videos (1920×1080, with music), from the foundations of SKA to the numerical computation of the
 Riemannian Neural Field. Click a thumbnail to open the video.
 
 ### 1. The Trilogy
@@ -124,6 +124,14 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 <a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/RNFDensityGradientCode_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/RNFDensityGradientCode.jpg" alt="The Density Gradient in Code" width="480"></a>
 
 `RNFDensityGradientCode_with_music.mp4` · 1:29
+
+### 17. The Metric Weights
+
+*Where alpha, beta and gamma come from*
+
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/RNFMetricWeights_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/RNFMetricWeights.jpg" alt="The Metric Weights" width="480"></a>
+
+`RNFMetricWeights_with_music.mp4` · 1:56
 
 ---
 
