@@ -155,7 +155,7 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 <a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/RNFKnowledgeArchitecture_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/RNFKnowledgeArchitecture.jpg" alt="The Architecture Comes from Knowledge" width="480"></a>
 
-`RNFKnowledgeArchitecture_with_music.mp4` · 2:15
+`RNFKnowledgeArchitecture_with_music.mp4` · 2:18
 
 ---
 
