@@ -104,7 +104,8 @@ These libraries together bridge **information geometry**, **finite element simul
 This repository provides:
 - Conceptual overview of the SKA Riemannian Neural Field paradigm  
 - Implementation scripts for the mesh, the scalar field and the entropy gradient (`scripts/mesh/`): the pydec mesh, the FEniCS field and gradient in 3D, with their checks  
-- Implementation scripts for the neuron density and its gradient (`scripts/simplex_noise/`): the continuous Simplex-noise density and the density gradient in 3D, 4D and 5D, with their checks 
+- Implementation scripts for the neuron density and its gradient (`scripts/simplex_noise/`): the continuous Simplex-noise density and the density gradient in 3D, 4D and 5D, with their checks  
+- Implementation scripts for the metric and the edge weights (`scripts/metric/`): the Riemannian metric at every node of the 3D mesh, and the weight of each of its 21,014 edges (its length on the manifold, in bits), with their checks  
 - Reference implementation structure (to be released separately)  
 - Visualization framework outline for entropy, neuron density, and knowledge evolution  
 - Research roadmap and references to ongoing work
@@ -115,7 +116,7 @@ This repository provides:
 
 
 ### Status
-- **Phase 1:** Theoretical formulation [(completed)](https://github.com/quantiota/SKA-Riemannian-Neural-Fields/tree/main/foundational_papers) 
+- **Phase 1:** Theoretical formulation [(completed)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7734302) 
 - **Phase 2:** 3D/4D prototype simulations (in progress) 
 - **Phase 3**  Framework validation with [Universal Language Manifold](https://github.com/quantiota/Universal-Language-Manifold) (planned for 2027)
 - **Phase 4:** Cross-domain applications (planned for 2027)
