@@ -1,6 +1,6 @@
 # Riemannian Neural Fields: the videos
 
-Twenty short videos (1920×1080, with music), from the foundations of SKA to the numerical computation of the
+Twenty-one short videos (1920×1080, with music), from the foundations of SKA to the numerical computation of the
 Riemannian Neural Field. Click a thumbnail to open the video.
 
 ### 1. The Trilogy
@@ -141,7 +141,15 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 `RNFEdgeWeights_with_music.mp4` · 2:51
 
-### 19. The Economy of Learning
+### 19. The Edge Weights in Code
+
+*pydec gives the edges, the density gives the slope*
+
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/RNFEdgeWeightsCode_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/RNFEdgeWeightsCode.jpg" alt="The Edge Weights in Code" width="480"></a>
+
+`RNFEdgeWeightsCode_with_music.mp4` · 2:23
+
+### 20. The Economy of Learning
 
 *Two opposite processes, one metric*
 
@@ -149,7 +157,7 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 `RNFEconomy_with_music.mp4` · 3:15
 
-### 20. The Architecture Comes from Knowledge
+### 21. The Architecture Comes from Knowledge
 
 *Architecture discovery is part of learning*
 
