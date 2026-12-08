@@ -18,7 +18,7 @@ theirs. The step is counted in cells (node spacings), so the gradient is in neur
 Checks: 1. n(r) at the nodes = the values of the density script; 2. at the interior nodes, the gradient = the
 neighbouring-node difference of the node values (np.gradient, method A).
 
-Runs with /opt/venv (noise: the fork Kacper-W-Kozdon/noise@simplex5d, for snoise5).
+Runs with /opt/venv (noise: the fork quantiota/noise@simplex5d, for snoise5).
 """
 import os, sys, itertools, importlib.util
 import numpy as np
