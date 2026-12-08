@@ -97,6 +97,28 @@ This could impact:
 
 These libraries together bridge **information geometry**, **finite element simulation**, and **entropy-driven neural learning**.
 
+#### **Environment**
+
+The implementation scripts run in the [AI Agent Lab](https://github.com/quantiota/AI-Agent-Lab) (its code-server container), with two Pythons: the system Python for `FEniCS` and `pydec` (legacy FEniCS, dolfin 2019.2, runs only there), and `/opt/venv` for `noise`, `PyTorch`, NumPy and SciPy.
+
+Add to `docker/vscode/Dockerfile`, before the Python virtual environment:
+
+```dockerfile
+# Install FEniCS
+RUN apt-get update && apt-get install -y fenics \
+    && rm -rf /var/lib/apt/lists/*
+
+# RNF: the original pydec, for the system Python (legacy FEniCS runs only there, not in /opt/venv)
+RUN /usr/bin/pip3 install --break-system-packages git+https://github.com/hirani/pydec
+```
+
+and to `docker/vscode/requirements.txt` (`torch`, `numpy` and `scipy` are already there):
+
+```
+# RNF: Simplex noise with the 5D extension (snoise5)
+noise @ git+https://github.com/quantiota/noise.git@simplex5d
+```
+
 
 
 
