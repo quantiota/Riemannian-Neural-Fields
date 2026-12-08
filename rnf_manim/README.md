@@ -1,6 +1,6 @@
 # Riemannian Neural Fields: the videos
 
-Twenty-two short videos (1920×1080, with music), from the foundations of SKA to the numerical computation of the
+Twenty-three short videos (1920×1080, with music), from the foundations of SKA to the numerical computation of the
 Riemannian Neural Field. Click a thumbnail to open the video.
 
 ### 1. The Trilogy
@@ -157,7 +157,15 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 `RNFShortestPath_with_music.mp4` · 3:00
 
-### 21. The Economy of Learning
+### 21. The Shortest Path in Code
+
+*scipy runs Dijkstra on the weighted mesh*
+
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/RNFShortestPathCode_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/RNFShortestPathCode.jpg" alt="The Shortest Path in Code" width="480"></a>
+
+`RNFShortestPathCode_with_music.mp4` · 1:52
+
+### 22. The Economy of Learning
 
 *Two opposite processes, one metric*
 
@@ -165,7 +173,7 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 `RNFEconomy_with_music.mp4` · 3:15
 
-### 22. The Architecture Comes from Knowledge
+### 23. The Architecture Comes from Knowledge
 
 *Architecture discovery is part of learning*
 

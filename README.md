@@ -106,6 +106,7 @@ This repository provides:
 - Implementation scripts for the mesh, the scalar field and the entropy gradient (`scripts/mesh/`): the pydec mesh, the FEniCS field and gradient in 3D, with their checks  
 - Implementation scripts for the neuron density and its gradient (`scripts/simplex_noise/`): the continuous Simplex-noise density and the density gradient in 3D, 4D and 5D, with their checks  
 - Implementation scripts for the metric and the edge weights (`scripts/metric/`): the Riemannian metric at every node of the 3D mesh, and the weight of each of its 21,014 edges (its length on the manifold, in bits), with their checks  
+- Implementation scripts for the shortest path (`scripts/path/`): Dijkstra on the weighted 3D mesh, from the seed to the density maximum (14 nodes, 87.2 bits), with its checks; and the entropy and density profiles along the path  
 - Reference implementation structure (to be released separately)  
 - Visualization framework outline for entropy, neuron density, and knowledge evolution  
 - Research roadmap and references to ongoing work
