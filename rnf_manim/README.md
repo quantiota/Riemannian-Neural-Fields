@@ -1,6 +1,6 @@
 # Riemannian Neural Fields: the videos
 
-Twenty-three short videos (1920×1080, with music), from the foundations of SKA to the numerical computation of the
+Twenty-four short videos (1920×1080, with music), from the foundations of SKA to the numerical computation of the
 Riemannian Neural Field. Click a thumbnail to open the video.
 
 ### 1. The Trilogy
@@ -165,7 +165,15 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 `RNFShortestPathCode_with_music.mp4` · 1:52
 
-### 22. The Economy of Learning
+### 22. The Libraries of the Riemannian Neural Field
+
+*Each step of the chain, its library*
+
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/RNFLibraries_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/RNFLibraries.jpg" alt="The Libraries of the Riemannian Neural Field" width="480"></a>
+
+`RNFLibraries_with_music.mp4` · 2:25
+
+### 23. The Economy of Learning
 
 *Two opposite processes, one metric*
 
@@ -173,7 +181,7 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 `RNFEconomy_with_music.mp4` · 3:15
 
-### 23. The Architecture Comes from Knowledge
+### 24. The Architecture Comes from Knowledge
 
 *Architecture discovery is part of learning*
 
