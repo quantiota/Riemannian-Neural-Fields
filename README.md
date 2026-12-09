@@ -18,7 +18,6 @@ Learning thus emerges as a structured flow through this non-uniform field, conti
 
 
 ### Core Idea
-Traditional machine-learning systems rely on statistical error minimization.  
 SKA reformulates learning as a **physical process**: information flows through a structured field, adapting locally while preserving global consistency.  
 The field’s geometry evolves with the data itself, allowing the model to self-organize and **discover architecture dynamically**.
 
@@ -36,7 +35,7 @@ This design leads to:
 
 - **Geodesic Learning Paths:**  
   Instead of minimizing a loss function, the system follows the shortest information paths—geodesics—through the evolving knowledge field.  
-  These trajectories adapt naturally to the spatial variations in neuron density, concentrating learning where informational gradients are strongest.
+  Their length is measured in bits, and they avoid the directions where the entropy and the density change fastest.
 
 - **Entropy-Based Adaptation:**  
   Learning is guided by changes in entropy, producing self-regularizing models that remain stable and interpretable over time.
@@ -50,7 +49,7 @@ This design leads to:
   Connectivity and structure arise naturally from the information landscape and neuron distribution rather than from manual design.
 
 - **The Duality of Local and Spatial Learning Paths:**  
-  The SKA Neural Fields framework reveals a profound duality in how knowledge accumulates, governed by two complementary principles.  
+  The Riemannian Neural Field reveals a profound duality in how knowledge accumulates, governed by two complementary principles.  
   Locally, knowledge evolves **temporally** following the *first law of entropic least action* — minimizing entropy through time.  
   Globally, knowledge propagates **spatially** following the *second law of spatial least action* — optimizing the flow of information across entropy and density landscapes.  
   These dual principles operate in parallel, coupling time-based learning with space-based self-organization, uniting temporal cognition and spatial intelligence under a single formalism.
@@ -62,7 +61,6 @@ This design leads to:
 
 
 ### Why It Matters
-Modern AI systems learn by statistical approximation; they require massive data and periodic retraining.  
 SKA proposes a **continuous-time, geometry-aware alternative** that maintains stability and interpretability while adapting in real time.  
 This could impact:
 - **Autonomous reasoning systems**  
@@ -77,8 +75,8 @@ This could impact:
 
 | Library         | Role / Purpose                                                                                                                                                                                                                                            |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`pydec`**     | Core library for **Discrete Exterior Calculus (DEC)**. Used to represent the neural field as a simplicial complex, compute discrete differential forms (entropy gradients, cochains), and the edges on which the **discrete geodesics** are computed with Dijkstra's algorithm. |
-| **`FEniCS`**    | Handles **finite element method (FEM)** operations for computing the **entropy field** and its gradient ($\nabla h$). Provides continuous interpolation and Jacobian-based mesh operations.                                                                 |
+| **`pydec`**     | Core library for **Discrete Exterior Calculus (DEC)**. Builds the simplicial mesh, its nodes and edges, on which the **discrete geodesics** are computed with Dijkstra's algorithm. |
+| **`FEniCS`**    | Computes the **entropy** as a scalar field on the mesh (**finite element method**), and its gradient ($\nabla h$), constant on each tetrahedron.                                                                 |
 | **`noise`**     | Generates **Simplex noise** to create realistic neuron density fields ($\large \rho$), introducing biological variability.                                                                                                                                      |
 | **`PyTorch`**   | Computes the **Riemannian metric** and performs **tensor computations** (elementwise ⊙, outer products ⊗, matrix operations) for SKA update equations like (Z⊙D′⊗X). Used for time-stepped entropy and weight updates.                                                                           |
 
@@ -129,9 +127,10 @@ This repository provides:
 - Implementation scripts for the neuron density and its gradient (`scripts/simplex_noise/`): the continuous Simplex-noise density and the density gradient in 3D, 4D and 5D, with their checks  
 - Implementation scripts for the metric and the edge weights (`scripts/metric/`): the Riemannian metric at every node of the 3D mesh, and the weight of each of its 21,014 edges (its length on the manifold, in bits), with their checks  
 - Implementation scripts for the shortest path (`scripts/path/`): Dijkstra on the weighted 3D mesh, from the seed to the density maximum (14 nodes, 87.2 bits), with its checks; and the entropy and density profiles along the path  
-- Reference implementation structure (to be released separately)  
-- Visualization framework outline for entropy, neuron density, and knowledge evolution  
-- Research roadmap and references to ongoing work
+- Videos (`rnf_manim/`): twenty-four short videos, from the foundations of SKA to the numerical computation of the Riemannian Neural Field  
+- Notes (`notes/`): the notes behind the implementation (entropy and dimension, knowledge speed, learning cost)  
+- Reference documents (`doc/`): FEniCS, pydec and Riemannian geometry  
+- The foundational papers (`foundational_papers/`)
 
 
 > *Bouarfa Mahi (2026). “Structured Knowledge Accumulation: Geodesic Learning Paths and Architecture Discovery in Riemannian Neural Fields.”*
@@ -140,7 +139,7 @@ This repository provides:
 
 ### Status
 - **Phase 1:** Theoretical formulation [(completed)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7734302) 
-- **Phase 2:** 3D/4D prototype simulations (in progress) 
+- **Phase 2:** Implementation scripts: mesh, fields, metric and shortest path in 3D, density in 3D–5D (completed); the learning run (in progress)
 - **Phase 3**  Framework validation with [Universal Language Manifold](https://github.com/quantiota/Universal-Language-Manifold) (planned for 2027)
 - **Phase 4:** Cross-domain applications (planned for 2027)
 
