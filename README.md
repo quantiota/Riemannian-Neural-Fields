@@ -152,7 +152,7 @@ For collaboration or research inquiries:
 **Bouarfa Mahi**  
 Quantiota Research Lab  
 📧 info@quantiota.org  
-🌐 [https://github.com/quantiota](https://github.com/quantiota)
+🌐 [https://hub.quantiota.org](https://hub.quantiota.org)
 
 
 
