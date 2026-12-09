@@ -17,6 +17,14 @@ Learning thus emerges as a structured flow through this non-uniform field, conti
 
 
 
+### Riemannian Neural Fields Explained
+
+Twenty-four short videos, from the foundations of SKA to the numerical computation of the Riemannian Neural Field: **[watch the videos](rnf_manim/)**.
+
+<a href="rnf_manim/"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/SKATrilogyVideo.jpg" alt="Riemannian Neural Fields Explained" width="480"></a>
+
+
+
 ### Core Idea
 SKA reformulates learning as a **physical process**: information flows through a structured field, adapting locally while preserving global consistency.  
 The field’s geometry evolves with the data itself, allowing the model to self-organize and **discover architecture dynamically**.
