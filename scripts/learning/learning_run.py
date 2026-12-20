@@ -98,6 +98,7 @@ class Field:
         key = (sender, receiver)
         if key not in self.W:
             n_send = IMAGE_DIM if sender < 0 else self.n[sender]
+            # a distinct, reproducible seed per edge: 3375 = node count, sender+1 maps the image input (-1) to 0
             self.W[key] = randn((self.n[receiver], n_send), SEED * 10_000_000 + (sender + 1) * 3375 + receiver)
         return self.W[key]
 
