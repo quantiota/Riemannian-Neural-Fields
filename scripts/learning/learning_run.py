@@ -6,8 +6,11 @@ and h = 0 everywhere. One image enters at the density maximum and travels along 
 nodes on the path compute z = W X + b and D = sigma(z), the entropy h = -(1/ln2) z . dD enters the metric,
 the edge weights change, and the geodesic is recomputed. One image per learning; ten digits.
 
+When the geodesic re-routes, the node sequence changes, so the neurons are reinitialized on the new path and
+the field entropy accumulates and persists. The path settles (K*) once it stops changing. See README.md.
+
 Geometry  : Riemannian-Neural-Fields/scripts (edges, density part drho, space part; entropy part = H_j - H_i).
-Algorithm : quantiota/Arxiv (seed 42, W = 0.01 N(0,1), b = 0, K = 50, lr = 0.01, update with the dD term).
+Algorithm : quantiota/Arxiv (seed 42, W = 0.01 N(0,1), b = 0, lr = 0.01, update with the dD term).
 Passing   : notes/dirac-notation (one W block per edge and direction, receiver x sender).
 
     /opt/venv/bin/python learning_run.py            # digit 0, pass by pass
@@ -29,10 +32,7 @@ SCRIPTS = os.path.join(HERE, "..")
 LN2 = np.log(2.0)
 
 SEED = 42
-K_PASSES = 200
-INNER_K = 150                     # the Arxiv process length per architecture (long enough for the U-shape to decay)
-MAX_OUTER = 30                    # how many architectures to try before giving up on K*
-MAX_RESTARTS = 20
+K_PASSES = 200                    # how many passes the learning runs
 LR = 0.01
 START_XYZ = (13, 12, 12)          # the density maximum (Paper III, 8.6)
 THRESHOLD = 60                    # the end: the nearest node with at most this many neurons
@@ -60,15 +60,6 @@ def node_index(V, xyz):
 def edge_weight(H, E, drho, space):
     dh = H[E[:, 1]] - H[E[:, 0]]                                 # the entropy part = H_j - H_i (d0 H)
     return np.sqrt(dh ** 2 + drho ** 2 + space)                  # Delta s, in bits
-
-
-def path_edge_indices(path, E):
-    """The edge indices (into E) of each step along the path."""
-    idx = []
-    for a, b in zip(path[:-1], path[1:]):
-        m = np.where(((E[:, 0] == a) & (E[:, 1] == b)) | ((E[:, 0] == b) & (E[:, 1] == a)))[0]
-        idx.append(int(m[0]))
-    return np.array(idx, dtype=int)
 
 
 def geodesic(H, E, drho, space, start, ends, n_nodes, end=None):
