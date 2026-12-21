@@ -1,5 +1,5 @@
 """
-The Riemannian metric at every node of the 3D mesh (Paper III, 7.1, Eq. 19), computed with PyTorch:
+The Riemannian metric at every node of the 3D mesh (Paper III, 8.1, Eq. 19), computed with PyTorch:
 
     g_ij = alpha (grad h)_i (grad h)_j + beta (grad rho)_i (grad rho)_j + gamma delta_ij        alpha = beta = gamma = 1
 
