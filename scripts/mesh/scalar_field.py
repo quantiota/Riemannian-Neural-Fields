@@ -1,5 +1,5 @@
 """
-The scalar field on the mesh from one node with an entropy value, built with FEniCS (Paper III, 7.4.1 and 7.7: H at one
+The scalar field on the mesh from one node with an entropy value, built with FEniCS (Paper III, 7.4.1 and 8.7: H at one
 node, H = 0 at all others; the scalar field h_h is assembled with the FEM shape functions).
 
     h_h(r) = sum_n H_n phi_n(r) = H_n0 phi_n0(r)

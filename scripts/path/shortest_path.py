@@ -1,5 +1,5 @@
 """
-The shortest path on the weighted 3D mesh (Paper III, 7.7; Finding the Shortest Path, video 20): Dijkstra's algorithm on
+The shortest path on the weighted 3D mesh (Paper III, 8.7; Finding the Shortest Path, video 20): Dijkstra's algorithm on
 the edge weights of ../metric/edge_weights.py, from the seed to a chosen node.
 
     the weighted mesh   ../metric/edge_weights_3d.npz: 3,375 nodes, 21,014 edges, each with its length on the

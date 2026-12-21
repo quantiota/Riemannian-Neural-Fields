@@ -1,5 +1,5 @@
 """
-Simplicial mesh of the neural field (Paper III, 7.7: pydec builds the simplicial mesh and the edges for Dijkstra).
+Simplicial mesh of the neural field (Paper III, 8.7: pydec builds the simplicial mesh and the edges for Dijkstra).
 
 One node per density cell. The regular grid of cubes comes from pydec (cube_grid); each cube is cut into D! simplices
 along its main diagonal (the Kuhn split); pydec then builds the simplicial complex: nodes, edges, ..., simplices, and the

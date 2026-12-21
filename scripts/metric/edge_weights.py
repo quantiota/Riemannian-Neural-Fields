@@ -1,5 +1,5 @@
 """
-The edge weights of the 3D mesh (Paper III, 7.7): the weight of an edge is its length on the manifold, the line element
+The edge weights of the 3D mesh (Paper III, 8.7): the weight of an edge is its length on the manifold, the line element
 on the edge, in bits (The Edge Weights, video 18):
 
     ds_ij^2 = (grad h . dx)^2 + (grad rho_mid . dx)^2 + |dx|^2        alpha = beta = gamma = 1

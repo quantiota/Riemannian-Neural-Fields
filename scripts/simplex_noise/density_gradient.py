@@ -1,7 +1,7 @@
 """
 The density gradient at every node, in 3D, 4D or 5D: the numerical derivative of the continuous density
 (3D_density_continuous.py, 4D_density_continuous.py, 5D_density_continuous.py: the formula of 3D_density.py,
-4D_density.py, 5D_density.py at any point) (Paper III, 4.2; 7.7: "density gradients from the noise-generated field").
+4D_density.py, 5D_density.py at any point) (Paper III, 4.2; 8.7: "density gradients from the noise-generated field").
 
     n(r) = base * (1 + variation * snoise(r)) * s^D                          the continuous density, neurons per cell
     (grad rho)_i = [ n(r + delta e_i) - n(r - delta e_i) ] / (2 delta)        centred difference, delta = 1 cell

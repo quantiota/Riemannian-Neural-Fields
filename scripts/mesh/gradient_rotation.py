@@ -2,7 +2,7 @@
 The nodal entropy gradient around the activated node, rotating (illustration).
 
 With H at one node and H = 0 at all others, g_n is nonzero only at the immediate neighbours of the node (14 in 3D) and
-g = 0 at the node itself (Paper III, 6.4.4). Shown: the edges of the outer faces of the 24 tetrahedra around the node,
+g = 0 at the node itself (Paper III, 7.4.4). Shown: the edges of the outer faces of the 24 tetrahedra around the node,
 the node, and one arrow g_n at each neighbour (length proportional to |g_n|).
 
     /usr/bin/python3 gradient_rotation.py            ->  gradient_rotation.mp4   (node (7, 7, 7), H = 1)

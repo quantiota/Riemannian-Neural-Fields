@@ -1,6 +1,6 @@
 # The metric and the edge weights (3D)
 
-The Riemannian metric of the field (Paper III, §7.1, Eq. 19) and the length of each edge of the mesh (§7.7), with
+The Riemannian metric of the field (Paper III, §8.1, Eq. 19) and the length of each edge of the mesh (§8.7), with
 $\alpha = \beta = \gamma = 1$: everything in bits.
 
 ## The metric: a matrix at every point

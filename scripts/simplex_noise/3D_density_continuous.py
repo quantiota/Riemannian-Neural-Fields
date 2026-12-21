@@ -4,7 +4,7 @@ The continuous 3D neuron density: the formula of 3D_density.py at any point, not
     n(r) = base_density * (1 + density_variation * snoise3(r)) * scale^3          neurons per cell
 
 3D_density.py evaluates the same formula at the nodes linspace(0, 15 * scale, 15) mm of each axis; here r = (x, y, z)
-can be any point, in mm (Paper III, 3.2: the neuron density rho(r) at position r). Same default parameters.
+can be any point, in mm (Paper III, 4.2: the neuron density rho(r) at position r). Same default parameters.
 """
 from noise import snoise3
 

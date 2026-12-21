@@ -6,7 +6,7 @@ other node. The density: the continuous simplex-noise density (../simplex_noise,
 
 The mesh edges: the Kuhn split of each cube along its main diagonal (../mesh/build_mesh.py), so the edges of a node are
 its 7 offsets with coordinates in {0, 1} (and their opposites): 14 edges per interior node. The weight of an edge i -> j
-(Paper III, 7.7; video 18):
+(Paper III, 8.7; video 18):
     ds^2 = (H_j - H_i)^2 + (grad rho_mid . dx)^2 + |dx|^2
 the entropy part exact on the edge (the P1 shape functions), the density part at the edge midpoint (centred difference,
 delta = 1 cell). The geodesic: Dijkstra (scipy) from the seed (7, 7, 7) to the density maximum (13, 12, 12).

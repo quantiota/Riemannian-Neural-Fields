@@ -4,7 +4,7 @@ The continuous 4D neuron density: the formula of 4D_density.py at any point, not
     n(r) = base_density * (1 + density_variation * snoise4(r)) * scale^4          neurons per cell
 
 4D_density.py evaluates the same formula at the nodes linspace(0, 15 * scale, 15) mm of each axis; here r = (x, y, z, w)
-can be any point, in mm (Paper III, 3.2: the neuron density rho(r) at position r). Same default parameters.
+can be any point, in mm (Paper III, 4.2: the neuron density rho(r) at position r). Same default parameters.
 """
 from noise import snoise4
 

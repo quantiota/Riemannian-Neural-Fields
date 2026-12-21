@@ -1,6 +1,6 @@
 # The mesh, the scalar field and the entropy gradient (3D)
 
-The first steps of the Riemannian Neural Field (Paper III, §6.4 and §7.7):
+The first steps of the Riemannian Neural Field (Paper III, §7.4 and §8.7):
 
 - **pydec** builds the mesh: one node per density cell, the simplices, the edges (on which Dijkstra computes the discrete
   geodesics) and the exterior derivative d₀.
@@ -10,7 +10,7 @@ $$h_h(\mathbf r) = \sum_{\mathfrak n} H_{\mathfrak n}\,\varphi_{\mathfrak n}(\ma
 
 where $\varphi_{\mathfrak n}$ are the linear (P1) shape functions: 1 at node $\mathfrak n$, 0 at every other node, linear on
 each tetrahedron.
-- **The entropy gradient** (§6.4.2, §6.4.3): FEniCS computes the gradient $\nabla h_K$, constant on each tetrahedron $K$,
+- **The entropy gradient** (§7.4.2, §7.4.3): FEniCS computes the gradient $\nabla h_K$, constant on each tetrahedron $K$,
   and its volume $|K|$; the gradient at each node is their volume-weighted average:
 
 $$\mathbf g_{\mathfrak n} = \frac{\sum_{K \ni \mathfrak n} |K|\,\nabla h_K}{\sum_{K \ni \mathfrak n} |K|}$$
@@ -24,7 +24,7 @@ $H = 0$ at every other node.
 |---|---|
 | `build_mesh.py` | `build_mesh(shape)`: the nodes and cubes (`pydec.mesh.generation.cube_grid`), each cube cut into 𝔻! simplices along its main diagonal (the Kuhn split: pydec cuts cubes only up to 2D), and the simplicial complex (`pydec.simplicial_complex`): nodes, edges, …, simplices, and d₀. Works in any dimension 𝔻. |
 | `scalar_field.py` | `make_field(node, value)`: the pydec mesh passed to FEniCS (`MeshEditor`, same nodes and tetrahedra), the P1 function space, and the field with $H$ = `value` at `node`, 0 elsewhere; `field_from_values(mesh, values)`: the field from a value at every node. Writes `scalar_field_slice.png`, the plane through the node. 3D. |
-| `entropy_gradient.py` | `element_gradients(h, mesh)`: $\nabla h_K$ (the gradient of the field projected onto piecewise-constant vectors, DG0: exact for P1) and $\vert K\vert$, from FEniCS. `nodal_gradients(grad_K, vol_K, cells, n_nodes)`: $\mathbf g_{\mathfrak n}$ at every node. `paper_gradients(V, cells, H)`: the formula of §6.4.2 computed directly, for the check. Works on the whole mesh. |
+| `entropy_gradient.py` | `element_gradients(h, mesh)`: $\nabla h_K$ (the gradient of the field projected onto piecewise-constant vectors, DG0: exact for P1) and $\vert K\vert$, from FEniCS. `nodal_gradients(grad_K, vol_K, cells, n_nodes)`: $\mathbf g_{\mathfrak n}$ at every node. `paper_gradients(V, cells, H)`: the formula of §7.4.2 computed directly, for the check. Works on the whole mesh. |
 | `support_rotation.py` | Illustration only: the region where $h_h \neq 0$, rotating (`support_rotation.mp4`); the null entropy is transparent. |
 | `gradient_rotation.py` | Illustration only: the nodal gradients around the activated node, rotating (`gradient_rotation.mp4`). |
 | `NOTE-python-environment.md` | Why these scripts run with the system Python, and the Dockerfile setup. |
@@ -86,10 +86,10 @@ Requires legacy FEniCS (dolfin 2019.2, Debian package `fenics`) and the original
 
 | # | Check | Result |
 |---|---|---|
-| 1 | $\nabla h_K$ from FEniCS = $\sum_a H_{I[a]}\,J_K^{-T}\nabla_\xi\varphi_a$ (§6.4.2, computed independently) | difference 0 |
+| 1 | $\nabla h_K$ from FEniCS = $\sum_a H_{I[a]}\,J_K^{-T}\nabla_\xi\varphi_a$ (§7.4.2, computed independently) | difference 0 |
 | 2 | $\vert K\vert = 1/6$ for every tetrahedron (FEniCS and $\vert\det J_K\vert/6$) | ✓ |
 | 3a | $\nabla h_K \neq 0$ on exactly the 24 tetrahedra containing the node | ✓ |
-| 3b | $\mathbf g_{\mathfrak n} \neq 0$ at exactly its 14 immediate neighbours (§6.4.4) | ✓ |
+| 3b | $\mathbf g_{\mathfrak n} \neq 0$ at exactly its 14 immediate neighbours (§7.4.4) | ✓ |
 | 3c | $\mathbf g$ at the activated node itself | 0 (2·10⁻¹⁷) |
 | 4 | a linear field $H = \mathbf a\cdot\mathbf r + b$ gives $\nabla h_K = \mathbf a$ and $\mathbf g_{\mathfrak n} = \mathbf a$ everywhere | to 10⁻¹⁵ |
 

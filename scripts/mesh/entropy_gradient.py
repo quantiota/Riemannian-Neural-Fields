@@ -1,11 +1,11 @@
 """
-The spatial entropy gradient on the mesh (Paper III, 6.4.2 to 6.4.4).
+The spatial entropy gradient on the mesh (Paper III, 7.4.2 to 7.4.4).
 
-Element-wise gradient (6.4.2), constant on each tetrahedron K:
+Element-wise gradient (7.4.2), constant on each tetrahedron K:
 
     grad h_K = sum_a H_I[a] grad phi_a,      grad phi_a = J_K^-T grad_xi phi_a,      |K| = |det J_K| / 6
 
-Nodal gradient recovery (6.4.3), the volume-weighted average over the tetrahedra K containing node n:
+Nodal gradient recovery (7.4.3), the volume-weighted average over the tetrahedra K containing node n:
 
     g_n = sum_{K contains n} |K| grad h_K  /  sum_{K contains n} |K|
 
@@ -45,7 +45,7 @@ def nodal_gradients(grad_K, vol_K, cells, n_nodes):
 
 
 def paper_gradients(V, cells, H):
-    """grad h_K from the formula of 6.4.2 directly (independent of FEniCS): J_K, J_K^-T grad_xi phi_a, sum over a."""
+    """grad h_K from the formula of 7.4.2 directly (independent of FEniCS): J_K, J_K^-T grad_xi phi_a, sum over a."""
     R = V[cells]                                                             # (n_K, 4, 3): the corners
     J = np.transpose(R[:, 1:] - R[:, :1], (0, 2, 1))                         # columns r_1 - r_0, r_2 - r_0, r_3 - r_0
     grad_xi = np.array([[-1, -1, -1], [1, 0, 0], [0, 1, 0], [0, 0, 1]], float)
@@ -67,7 +67,7 @@ if __name__ == "__main__":
     print(f"mesh {' x '.join(map(str, SHAPE))}: {len(V)} nodes, {len(cells)} tetrahedra;  node {node}: H = {value:g}, 0 elsewhere")
     ok = True
 
-    # 1. FEniCS grad h_K = the formula of 6.4.2
+    # 1. FEniCS grad h_K = the formula of 7.4.2
     p_grad, p_vol = paper_gradients(V, cells, H)
     err = np.abs(grad_K - p_grad).max()
     print(f"1. grad h_K (FEniCS) = sum_a H_I[a] J_K^-T grad_xi phi_a: max difference {err:.1e}"); ok &= err < 1e-10
@@ -76,7 +76,7 @@ if __name__ == "__main__":
     v_ok = np.allclose(vol_K, 1 / 6) and np.allclose(p_vol, 1 / 6)
     print(f"2. |K| = 1/6 for every tetrahedron (FEniCS and |det J_K|/6): {'ok' if v_ok else 'FAILED'}"); ok &= v_ok
 
-    # 3. initialization (6.4.4): grad h_K != 0 only on the tetrahedra containing n0; g_n != 0 exactly at its neighbours
+    # 3. initialization (7.4.4): grad h_K != 0 only on the tetrahedra containing n0; g_n != 0 exactly at its neighbours
     star = np.any(cells == n0, axis=1)
     nzK = np.linalg.norm(grad_K, axis=1) > TOL
     k_ok = np.array_equal(nzK, star)
