@@ -25,23 +25,19 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "simplex_noise"))               # the density is imported in __main__ only
+sys.path.insert(0, os.path.join(HERE, "..", "simplex_noise"))
+from density_gradient import n_at                                         # the continuous density, neurons per cell
 
 SEED = (7, 7, 7)
-
-
-def build_graph(E, w, n_nodes):
-    """The weighted graph: each edge in both directions, i -> j and j -> i, with the same weight.
-    One definition, shared by the static shortest path and the learning run."""
-    i, j = np.r_[E[:, 0], E[:, 1]], np.r_[E[:, 1], E[:, 0]]
-    return coo_matrix((np.r_[w, w], (i, j)), shape=(n_nodes, n_nodes)).tocsr()
 
 
 def weighted_mesh():
     """The nodes, the edges, their weights and the graph."""
     d = np.load(os.path.join(HERE, "..", "metric", "edge_weights_3d.npz"))
     V, E, w = d["nodes"].astype(int), d["edges"], d["w"]
-    G = build_graph(E, w, len(V))
+    # each edge in both directions, i -> j and j -> i, with the same weight
+    i, j = np.r_[E[:, 0], E[:, 1]], np.r_[E[:, 1], E[:, 0]]
+    G = coo_matrix((np.r_[w, w], (i, j)), shape=(len(V), len(V))).tocsr()
     return V, E, w, G
 
 
@@ -65,7 +61,6 @@ def shortest_path(G, seed, end):
 
 
 if __name__ == "__main__":
-    from density_gradient import n_at                                     # the continuous density: to pick the end node
     V, E, w, G = weighted_mesh()
     seed = node(V, SEED)
     # the end node: the density maximum

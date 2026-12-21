@@ -35,12 +35,30 @@ def load(name):
     return m
 
 
-CONTINUOUS = {D: load(f"{D}D_density_continuous").continuous_density for D in (3, 4, 5)}
+_CONTINUOUS = {}
+
+
+def _continuous(D):
+    """The continuous-density function for dimension D, loaded on first use (it imports noise)."""
+    if D not in _CONTINUOUS:
+        _CONTINUOUS[D] = load(f"{D}D_density_continuous").continuous_density
+    return _CONTINUOUS[D]
 
 
 def n_at(D, r):
     """The continuous density at r (in cells: node indices), neurons per cell."""
-    return CONTINUOUS[D](*(np.asarray(r, float) * DX))
+    return _continuous(D)(*(np.asarray(r, float) * DX))
+
+
+def load_density(D=3):
+    """The density grid n (neurons per cell at every node) from density_gradient_{D}d.npz.
+    Reading the saved grid needs only numpy, not noise: the grid is the artifact of this stage."""
+    return np.load(os.path.join(HERE, f"density_gradient_{D}d.npz"))["n"]
+
+
+def neurons_at_nodes(V, D=3):
+    """The neuron count at each node of V (integer coordinates), rounded from the density grid."""
+    return np.rint(load_density(D)[tuple(np.asarray(V).T)]).astype(int)
 
 
 def density_gradient(D, delta=DELTA):

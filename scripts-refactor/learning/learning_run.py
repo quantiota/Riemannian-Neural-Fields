@@ -6,9 +6,8 @@ and h = 0 everywhere. One image enters at the density maximum and travels along 
 nodes on the path compute z = W X + b and D = sigma(z), the entropy h = -(1/ln2) z . dD enters the metric,
 the edge weights change, and the geodesic is recomputed. One image per learning; ten digits.
 
-When the geodesic re-routes, nothing is reinitialized: every node keeps its neurons (its bias and its decisions),
-a weight block is created the first time its edge is used and kept afterwards, and the field entropy accumulates
-and persists. The field is built continually. The path settles (K*) once it stops changing. See README.md.
+When the geodesic re-routes, the node sequence changes, so the neurons are reinitialized on the new path and
+the field entropy accumulates and persists. The path settles (K*) once it stops changing. See README.md.
 
 Geometry  : Riemannian-Neural-Fields/scripts (edges, density part drho, space part; entropy part = H_j - H_i).
 Algorithm : quantiota/Arxiv (seed 42, W = 0.01 N(0,1), b = 0, lr = 0.01, update with the dD term).
@@ -98,7 +97,6 @@ class Field:
         key = (sender, receiver)
         if key not in self.W:
             n_send = IMAGE_DIM if sender < 0 else self.n[sender]
-            # a distinct, reproducible seed per edge: 3375 = node count, sender+1 maps the image input (-1) to 0
             self.W[key] = randn((self.n[receiver], n_send), SEED * 10_000_000 + (sender + 1) * 3375 + receiver)
         return self.W[key]
 
@@ -151,18 +149,19 @@ def run(digit, verbose=True):
 
     # The RNF: at every pass the entropy field builds the metric, the metric gives the geodesic, the learning
     # runs along it, and the new entropy reshapes the field (Paper III 8.6). The architecture is the path. When
-    # the path changes, nothing is reinitialized: a node keeps its bias and its decisions, an edge keeps its
-    # weights, and a new edge or a new node is created the first time the path uses it (Field.w_edge, Field.bias).
-    # The field H accumulates and persists; the geodesic settles at K* once the path stops changing and the
-    # entropy along it has reached stasis.
-    end, prev_path, k_star, n_reroute = None, None, None, 0
+    # the path changes, the node sequence changes, so the weights of the old sequence no longer apply: the
+    # neurons are REINITIALIZED at zero on the new architecture (W, b, D_prev reset; the first pass over the new
+    # path only records D). The field H accumulates and persists; the geodesic settles at K* once the path stops
+    # changing and the entropy along it has reached stasis.
+    end, prev_path, k_star, n_reinit = None, None, None, 0
     history, sizes, per_pass, paths_idx, H_hist = [], [], [], [], []
     for K in range(K_PASSES):
         path, bits, end, cum = geodesic(H, E, drho, space, start, ends, len(V), end)
         same = path == prev_path
-        if not same and K > 0:                                  # the architecture changed: the field is kept
-            n_reroute += 1
-        H = forward_and_learn(field, path, image, H, learn=True)  # a node new to the path only records D
+        if not same and K > 0:                                  # the architecture changed: relearn from zero
+            field = Field(n_node, start)
+            n_reinit += 1
+        H = forward_and_learn(field, path, image, H, learn=True)  # empty D_prev after a reset = a fresh first pass
         h_path = float(sum(H[p] for p in path))
         if same and k_star is None:
             k_star = K
@@ -171,13 +170,13 @@ def run(digit, verbose=True):
         history.append((K, h_path)); sizes.append(len(path)); paths_idx.append(list(path))
         per_pass.append((np.array([V[p] for p in path]), bits, same, cum)); H_hist.append(H.copy())
         if verbose:
-            tag = "  (unchanged)" if same else "  (re-routed)"
+            tag = "  (unchanged)" if same else "  (reinit)"
             print(f"K={K:2d}  {len(path):2d} nodes  {bits:7.2f} bits  H_path {h_path:10.2f}{tag}")
         prev_path = path
     end_xyz = tuple(int(c) for c in V[path[-1]])
     msg = f"geodesic settled from K={k_star}" if k_star is not None else "geodesic still moving at the last pass"
     print(f"digit {digit}: {START_XYZ} -> {end_xyz}, {len(path)} nodes, {bits:.1f} bits; "
-          f"node counts {sizes[0]}..{sizes[-1]}; {n_reroute} re-routes; {msg}")
+          f"node counts {sizes[0]}..{sizes[-1]}; {n_reinit} reinits; {msg}")
     xyz = np.array([V[p] for p in path])
     run.per_pass = per_pass                                     # the geodesic at each pass, for the evolution figure
     run.final_H, run.paths_idx, run.H_hist = H, paths_idx, H_hist                  # the final field and the node-index paths, for minimality

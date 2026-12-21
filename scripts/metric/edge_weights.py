@@ -26,7 +26,8 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MESH = os.path.join(HERE, "..", "mesh")
-sys.path.insert(0, os.path.join(HERE, "..", "simplex_noise"))               # the density is imported in density_part only
+sys.path.insert(0, os.path.join(HERE, "..", "simplex_noise"))
+from density_gradient import n_at                                         # the continuous density, neurons per cell
 
 SHAPE = (15, 15, 15)
 NODE, VALUE = (7, 7, 7), 1.0                                              # the entropy field of scalar_field.py
@@ -59,34 +60,18 @@ np.savez({out!r}, V=V, E=E, dh=dh, dE=dx)
 
 def density_part(xi, dx, delta=DELTA):
     """grad rho at the edge midpoint (centred differences), dotted with dx."""
-    from density_gradient import n_at                                     # the continuous density, neurons per cell
     mid = xi + dx / 2
     grad = np.array([(n_at(3, mid + delta * e) - n_at(3, mid - delta * e)) / (2 * delta)
                      for e in np.eye(3)])
     return grad @ dx
 
 
-def line_element(dh, drho, space):
-    """The length of an edge on the manifold, Delta s in bits (Paper III, 7.7; video 18):
-    sqrt((grad h . dx)^2 + (grad rho . dx)^2 + |dx|^2), with alpha = beta = gamma = 1.
-    The three parts are the entropy (dh = H_j - H_i), the density (drho) and the space (|dx|^2).
-    One definition, shared by the static edge weights and the learning run."""
-    return np.sqrt(dh ** 2 + drho ** 2 + space)
-
-
 def edge_weights():
     V, E, dh, dx = mesh_edges()
     drho = np.array([density_part(V[i], d) for (i, _), d in zip(E, dx)])
     space = (dx ** 2).sum(axis=1)
-    w = line_element(dh, drho, space)
+    w = np.sqrt(dh ** 2 + drho ** 2 + space)
     return V, E, dx, dh, drho, w
-
-
-def load_edge_weights(D=3):
-    """The field geometry from edge_weights_{D}d.npz (the mesh built upstream by ../mesh/build_mesh.py):
-    nodes V, edges E, edge vectors dx, the density part drho and the edge weights w. Numpy only, no noise."""
-    d = np.load(os.path.join(HERE, f"edge_weights_{D}d.npz"))
-    return d["nodes"], d["edges"], d["dx"], d["drho"], d["w"]
 
 
 if __name__ == "__main__":
