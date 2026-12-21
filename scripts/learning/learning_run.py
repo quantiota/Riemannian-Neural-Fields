@@ -1,5 +1,5 @@
 """
-The learning run on the Riemannian Neural Field (Part IV, Chapter 8; the video *The Learning on the Field*).
+The learning run on the Riemannian Neural Field.
 
 The field is defined first: 3,375 nodes, each with its neurons from the density, the weights on the edges,
 and h = 0 everywhere. One image enters at the density maximum and travels along the geodesic; each pass the
@@ -12,7 +12,7 @@ and persists. The field is built continually. The path settles (K*) once it stop
 
 Geometry  : Riemannian-Neural-Fields/scripts (edges, density part drho, space part; entropy part = H_j - H_i).
 Algorithm : quantiota/Arxiv (seed 42, W = 0.01 N(0,1), b = 0, lr = 0.01, update with the dD term).
-Passing   : notes/dirac-notation (one W block per edge and direction, receiver x sender).
+Passing   : one W block per edge and direction, receiver x sender.
 
     /opt/venv/bin/python learning_run.py            # digit 0, pass by pass
     /opt/venv/bin/python learning_run.py --all      # the ten digits
