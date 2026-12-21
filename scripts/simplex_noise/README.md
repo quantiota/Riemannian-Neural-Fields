@@ -65,14 +65,15 @@ This is not a trivial choice. It **enables** the framework's dimensional general
 ## Dependency: the simplex-noise fork
 
 The density scripts need the **simplex-noise fork** `quantiota/noise@simplex5d` (it adds `snoise4`
-and `snoise5` to the standard `noise` package). In the AI Agent Lab it comes with the environment
-(`/opt/venv`). It is **not** in the lab image's GitHub `requirements.txt`, so a freshly recreated
-stack may not have it — if `from noise import snoise3` fails, install the fork into `/opt/venv`:
+and `snoise5` to the standard `noise` package). The AI Agent Lab installs it into `/opt/venv` from
+the **vscode image requirements** (`docker/vscode/requirements.txt`). Make sure that file contains:
 
-    pip install "git+https://github.com/quantiota/noise.git@simplex5d"
+    noise @ git+https://github.com/quantiota/noise.git@simplex5d
 
-(this folder's `requirements.txt` lists the same line). Everything else — torch, numpy, scipy,
-matplotlib — comes from the lab image.
+so the fork is rebuilt into `/opt/venv` every time the stack is recreated. If
+`from noise import snoise3` fails, this line is missing from the vscode requirements — **add it
+there** (a one-off `pip install` would be lost on the next rebuild). Everything else — torch,
+numpy, scipy, matplotlib — comes from the same image.
 
 ## The Scripts
 
