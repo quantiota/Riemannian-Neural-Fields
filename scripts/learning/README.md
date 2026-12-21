@@ -1,4 +1,4 @@
-# The learning run on the Riemannian Neural Field — first prototype
+# The learning run on the Riemannian Neural Field
 
 `learning_run.py`. One image enters the field, travels along a geodesic, and the neurons on
 that path learn. The path is recomputed from the entropy the learning deposits, so it is
@@ -49,12 +49,13 @@ current `H`.
 define the field (H = 0)
 for K in 0 … K_PASSES-1:
     path ← geodesic under the current H
-    if the path changed:  reinitialize the neurons (new Field: W, b, D_prev reset)
-    forward_and_learn along the path  (accumulate H, update W, b)
+    forward_and_learn along the path  (accumulate H, update W, b;
+                                        a node new to the path only records its first decision)
 ```
 Two rules make the architecture discovery work:
-- **Reinitialize on a path change.** The weights are tied to the node sequence; when the path
-  changes, that sequence is different, so the neurons are reset and relearn on the new path.
+- **Nothing is reinitialized on a re-route.** Every node keeps its neurons — its weights `W`,
+  bias `b` and last decision `D_prev`; a weight block is created the first time its edge is used
+  and kept afterward. The field is built continually, never reset.
 - **The field accumulates and persists.** `H[node] += …` each pass; a node the path leaves
   keeps its `H`. The accumulated field is what re-routes the geodesic and holds the discovered
   architecture in place.
@@ -62,9 +63,9 @@ Two rules make the architecture discovery work:
 The path settles at `K*` once it stops changing (`geodesic settled from K=…`).
 
 ## What it produces (digit 0)
-Five geodesics in turn — 18 → 10 → 15 → 14 → **11 nodes**, settling at 11 from K=66. The length
-grows (82 → 439 bits) as the field accumulates. The ten digits settle on two routes (the eight
-"round" digits on one, 1 and 4 on another).
+From the start `(13,12,12)` to the end `(8,8,6)`, the geodesic re-routes 8 times and settles at
+**11 nodes** from `K=44`, at **134.4 bits** (the node count along the path goes 18 → 11 as the
+learning concentrates the architecture).
 
 ## Settings (from quantiota/Arxiv, unchanged)
 seed 42 · `W = 0.01·N(0,1)` · `b = 0` · learning rate `0.01`.
@@ -73,10 +74,3 @@ seed 42 · `W = 0.01·N(0,1)` · `b = 0` · learning rate `0.01`.
 - `table(digit)` — the distinct geodesics discovered, with pass range and length.
 - `animate_paths(digit)` — one animation per geodesic: the entropy per node (columns) over the
   passes that path is held.
-
-## Known open issue (first prototype)
-The field accumulates without bound, so after ~13 passes the entropy-gradient term dominates the
-metric (density and space become negligible) and the ten digits collapse to only two
-architectures. The SKA entropy should converge *toward* zero, which the accumulated sum does not.
-Resolving whether the field should be the bounded current entropy rather than the running sum is
-the main open question for the next version.
