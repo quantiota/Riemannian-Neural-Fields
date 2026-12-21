@@ -568,4 +568,3 @@ if __name__ == "__main__":
         data[d] = run(d, verbose=(not args.all))
     if args.all:
         compare({d: data[d][0] for d in data})
-        all_figure(data)
