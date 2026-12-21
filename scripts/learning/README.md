@@ -6,6 +6,9 @@ that path learn. The path is recomputed from the entropy the learning deposits, 
 
 Run: `/opt/venv/bin/python learning_run.py` (digit 0) or `--all` (ten digits).
 
+**Data:** needs `quantiota/Arxiv` cloned beside `Riemannian-Neural-Fields` (both under `project/`),
+which provides the MNIST subset `Arxiv/data/mnist_subset_100_per_class.pt`.
+
 ---
 
 ## What the code does, part by part
