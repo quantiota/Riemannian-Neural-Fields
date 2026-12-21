@@ -62,6 +62,18 @@ Coherent density fields in 3D, 4D, and 5D — while most high-dimensional constr
 
 This is not a trivial choice. It **enables** the framework's dimensional generality.
 
+## Dependency: the simplex-noise fork
+
+The density scripts need the **simplex-noise fork** `quantiota/noise@simplex5d` (it adds `snoise4`
+and `snoise5` to the standard `noise` package). In the AI Agent Lab it comes with the environment
+(`/opt/venv`). It is **not** in the lab image's GitHub `requirements.txt`, so a freshly recreated
+stack may not have it — if `from noise import snoise3` fails, install the fork into `/opt/venv`:
+
+    pip install "git+https://github.com/quantiota/noise.git@simplex5d"
+
+(this folder's `requirements.txt` lists the same line). Everything else — torch, numpy, scipy,
+matplotlib — comes from the lab image.
+
 ## The Scripts
 
 | File | Provides |

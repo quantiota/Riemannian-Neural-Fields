@@ -1,6 +1,5 @@
-
- noise @ git+https://github.com/quantiota/noise.git@simplex5d
- torch==1.13.1
- numpy<2.0.0
- matplotlib==3.7.0
-
+# The RNF scripts run in the AI Agent Lab. torch, numpy, scipy and matplotlib come from the lab
+# image (/opt/venv). The only RNF-specific dependency is the simplex-noise fork (snoise3/4/5),
+# used by the density scripts; the lab environment provides it. If a freshly recreated stack
+# lacks it (from noise import snoise3 fails), install the fork into /opt/venv -- see README.md.
+noise @ git+https://github.com/quantiota/noise.git@simplex5d
