@@ -1,0 +1,6 @@
+# Study / development scripts under scripts/learning — kept local, not published
+scripts/learning/equiv.py
+scripts/learning/variants.py
+scripts/learning/variants_log.npz
+scripts/learning/split.py
+scripts/learning/perstep.py
