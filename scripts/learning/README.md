@@ -2,9 +2,9 @@
 
 **MNIST revisited:** one image, one learning.
 
-`learning_run.py`. One image enters the field, travels along a geodesic, and the neurons on
-that path learn. The path is recomputed from the entropy the learning deposits, so it is
-**discovered**, not given. One image per learning; ten digits (MNIST).
+`learning_run.py`. One image enters the field and goes through the architecture given by the
+geodesic; the neurons of that architecture learn. The geodesic is recomputed from the entropy the
+learning deposits, so the architecture is **discovered**, not given. One image per learning; ten digits (MNIST).
 
 Run: `/opt/venv/bin/python learning_run.py` (digit 0) or `--all` (ten digits).
 
@@ -39,7 +39,7 @@ current `H`.
 - `Field` holds the weights `W` (one block per directed edge `(sender→receiver)`, shape
   `n_recv × n_send`), biases `b`, and each node's last decision `D_prev`. Weights are created
   lazily, seeded (seed 42, `0.01·N(0,1)`); `b = 0`.
-- `forward_and_learn()` runs one pass along the path: at each node `z = WX + b`, `D = σ(z)`;
+- `forward_and_learn()` runs one pass through the architecture: at each node `z = WX + b`, `D = σ(z)`;
   the decision `D` is the input of the next node (the image is the input at the start). Where a
   node has a previous decision, `ΔD = D − D_prev`, and (Arxiv update):
   ```
@@ -56,27 +56,27 @@ activate the first cell (the image through the start node: its D is kept; no ent
 for K in 0 … K_PASSES-1:
     path ← geodesic under the current H
     forward_and_learn along the path  (accumulate H, update W, b;
-                                        a node new to the path only records its first decision)
+                                        a node new to the architecture only records its first decision)
 ```
 Two rules make the architecture discovery work:
 - **Nothing is reinitialized on a re-route.** Every node keeps its neurons — its weights `W`,
   bias `b` and last decision `D_prev`; a weight block is created the first time its edge is used
   and kept afterward. The field is built continually, never reset.
-- **The field accumulates and persists.** `H[node] += …` each pass; a node the path leaves
-  keeps its `H`. The accumulated field is what re-routes the geodesic and holds the discovered
+- **The field accumulates and persists.** `H[node] += …` each pass; a node the architecture
+  leaves keeps its `H`. The accumulated field is what re-routes the geodesic and holds the discovered
   architecture in place.
 
-The path settles at `K*` once it stops changing (`geodesic settled from K=…`).
+`K*` is the first pass whose architecture is the same as at the pass before (`geodesic settled from K=…`).
 
 ## What it produces (digit 0)
-From the start `(13,12,12)` to the end `(8,8,6)`, the geodesic re-routes 6 times and settles at
-**11 nodes** from `K=76`; its length converges to **129.5 bits** at `K=399` (the node count along the path goes 18 → 11 as the
-learning concentrates the architecture).
+From the start `(13,12,12)` to the end `(8,8,6)`, the architecture changes 6 times; the last one,
+**11 nodes**, is reached at `K=75` and is unchanged from `K*=76` to `K=399` (table row 75–399); the length of its geodesic
+converges to **129.5 bits** at `K=399` (the node count goes 18 → 11 as the learning concentrates the architecture).
 
 ## Settings
 seed 42 · `W = 0.01·N(0,1)` · `b = 0` (from quantiota/Arxiv) · learning rate = time step `Δt = 0.005` · 400 passes.
 
 ## Figures (functions in the file)
-- `table(digit)` — the distinct geodesics discovered, with pass range and length.
-- `animate_paths(digit)` — one animation per geodesic: the entropy per node (columns) over the
-  passes that path is held.
+- `table(digit)` — the distinct architectures discovered, with pass range, nodes and the length of their geodesic.
+- `animate_paths(digit)` — one animation per architecture: the entropy per node (columns) over the
+  passes it is held.

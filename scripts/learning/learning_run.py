@@ -511,7 +511,7 @@ def table(digit, neurons=False):
         t[r, 0].set_facecolor("#e9f3f7")
     end_node = tuple(int(c) for c in rows[-1][0][-1])
     what = "the neurons of each node" if neurons else "the node coordinates"
-    ax.set_title(f"digit {digit}: the geodesics discovered over the {len(per)} passes, {what} "
+    ax.set_title(f"digit {digit}: the architectures discovered over the {len(per)} passes, {what} "
                  f"(start {START_XYZ} -> end {end_node})", fontsize=11, pad=14)
     fig.tight_layout()
     out = os.path.join(HERE, f"learning_table_digit{digit}{'_neurons' if neurons else ''}.png")
