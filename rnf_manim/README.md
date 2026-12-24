@@ -173,7 +173,15 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 `RNFLearningRun_with_music.mp4` · 5:32
 
-### 23. The Libraries of the Riemannian Neural Field
+### 23. The Curvature of Learning
+
+*How the entropy shapes the manifold*
+
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/RNFCurvature_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/RNFCurvature.jpg" alt="The Curvature of Learning" width="480"></a>
+
+`RNFCurvature_with_music.mp4` · 6:32
+
+### 25. The Libraries of the Riemannian Neural Field
 
 *Each step of the chain, its library*
 
@@ -181,7 +189,7 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 `RNFLibraries_with_music.mp4` · 2:25
 
-### 24. The Economy of Learning
+### 26. The Economy of Learning
 
 *Two opposite processes, one metric*
 
@@ -189,7 +197,7 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 `RNFEconomy_with_music.mp4` · 3:15
 
-### 25. The Architecture Comes from Knowledge
+### 27. The Architecture Comes from Knowledge
 
 *Architecture discovery is part of learning*
 
