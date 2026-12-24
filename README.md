@@ -147,7 +147,7 @@ This repository provides:
 
 ### Status
 - **Phase 1:** Theoretical formulation [(completed)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7734302) 
-- **Phase 2:** Implementation scripts: mesh, fields, metric and shortest path in 3D, density in 3D–5D (completed); the learning run (in progress)
+- **Phase 2:** Implementation scripts: mesh, fields, metric and shortest path in 3D, density in 3D–5D, and the learning run (completed)
 - **Phase 3**  Framework validation with [Universal Language Manifold](https://github.com/quantiota/Universal-Language-Manifold) (planned for 2027)
 - **Phase 4:** Cross-domain applications (planned for 2027)
 
