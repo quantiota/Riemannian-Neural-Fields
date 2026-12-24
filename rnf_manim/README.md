@@ -165,7 +165,15 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 `RNFShortestPathCode_with_music.mp4` · 1:52
 
-### 22. The Libraries of the Riemannian Neural Field
+### 22. The Learning on the Field
+
+*MNIST revisited: one image, one learning*
+
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/RNFLearningRun_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/RNFLearningRun.jpg" alt="The Learning on the Field" width="480"></a>
+
+`RNFLearningRun_with_music.mp4` · 5:32
+
+### 23. The Libraries of the Riemannian Neural Field
 
 *Each step of the chain, its library*
 
@@ -173,7 +181,7 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 `RNFLibraries_with_music.mp4` · 2:25
 
-### 23. The Economy of Learning
+### 24. The Economy of Learning
 
 *Two opposite processes, one metric*
 
@@ -181,21 +189,13 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 `RNFEconomy_with_music.mp4` · 3:15
 
-### 24. The Architecture Comes from Knowledge
+### 25. The Architecture Comes from Knowledge
 
 *Architecture discovery is part of learning*
 
 <a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/RNFKnowledgeArchitecture_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/RNFKnowledgeArchitecture.jpg" alt="The Architecture Comes from Knowledge" width="480"></a>
 
 `RNFKnowledgeArchitecture_with_music.mp4` · 2:18
-
-### 25. The Learning on the Field
-
-*MNIST revisited: one image, one learning*
-
-<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/RNFLearningRun_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/RNFLearningRun.jpg" alt="The Learning on the Field" width="480"></a>
-
-`RNFLearningRun_with_music.mp4` · 5:32
 
 ---
 
