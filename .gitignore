@@ -4,3 +4,4 @@ scripts/learning/variants.py
 scripts/learning/variants_log.npz
 scripts/learning/split.py
 scripts/learning/perstep.py
+__pycache__/
