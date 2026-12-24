@@ -287,22 +287,22 @@ def animate_paths(digit, max_frames=60):
         bars = ax.bar(x, [0.0] * len(path), color="#ff6b9d", width=0.7)
         ax.set_xlim(0.5, nmax + 0.5); ax.set_ylim(ymin, 0)                 # the entropy is never positive
         ax.axhline(0, color="#333", lw=0.8)
-        ax.set_ylabel("accumulated entropy  H  at the node (bits)"); ax.set_xlabel("node along this geodesic")
+        ax.set_ylabel("accumulated entropy  H  at the node (bits)"); ax.set_xlabel("node of this architecture")
         ax.set_xticks(x); ax.set_xticklabels(labels, rotation=45, ha="right", fontsize=7)
         ax.grid(alpha=0.3, axis="y")
-        title = ax.set_title(f"digit {digit}: geodesic {i+1} ({len(path)} nodes, passes {k0}-{k1})  —  K={k1}")
+        title = ax.set_title(f"digit {digit}: architecture {i+1} ({len(path)} nodes, passes {k0}-{k1})  —  K={k1}")
 
         def update(k, path=path, bars=bars, i=i, k0=k0, k1=k1):
             for b, p in zip(bars, path):
                 b.set_height(float(H_hist[k][p]))
-            title.set_text(f"digit {digit}: geodesic {i+1} ({len(path)} nodes, passes {k0}-{k1})  —  K={k}")
+            title.set_text(f"digit {digit}: architecture {i+1} ({len(path)} nodes, passes {k0}-{k1})  —  K={k}")
             return list(bars) + [title]
 
         anim = animation.FuncAnimation(fig, update, frames=frames, interval=350, blit=False)
         fig.tight_layout()
-        out = os.path.join(HERE, f"learning_anim_path{i+1}_digit{digit}.gif")
+        out = os.path.join(HERE, f"learning_anim_architecture{i+1}_digit{digit}.gif")
         anim.save(out, writer=animation.PillowWriter(fps=3)); plt.close(fig)
-        print(f"wrote {out}  (geodesic {i+1}: {len(path)} nodes, passes {k0}-{k1})")
+        print(f"wrote {out}  (architecture {i+1}: {len(path)} nodes, passes {k0}-{k1})")
 
 
 def animate_entropy(digit, k0=0, k1=199, step=2):
