@@ -1,5 +1,7 @@
 # The learning run on the Riemannian Neural Field
 
+**MNIST revisited:** one image, one learning.
+
 `learning_run.py`. One image enters the field, travels along a geodesic, and the neurons on
 that path learn. The path is recomputed from the entropy the learning deposits, so it is
 **discovered**, not given. One image per learning; ten digits (MNIST).
@@ -50,6 +52,7 @@ current `H`.
 ### 5. The run — `run()`
 ```
 define the field (H = 0)
+activate the first cell (the image through the start node: its D is kept; no entropy yet)
 for K in 0 … K_PASSES-1:
     path ← geodesic under the current H
     forward_and_learn along the path  (accumulate H, update W, b;
@@ -66,12 +69,12 @@ Two rules make the architecture discovery work:
 The path settles at `K*` once it stops changing (`geodesic settled from K=…`).
 
 ## What it produces (digit 0)
-From the start `(13,12,12)` to the end `(8,8,6)`, the geodesic re-routes 8 times and settles at
-**11 nodes** from `K=44`, at **134.4 bits** (the node count along the path goes 18 → 11 as the
+From the start `(13,12,12)` to the end `(8,8,6)`, the geodesic re-routes 6 times and settles at
+**11 nodes** from `K=76`; its length converges to **129.5 bits** at `K=399` (the node count along the path goes 18 → 11 as the
 learning concentrates the architecture).
 
-## Settings (from quantiota/Arxiv, unchanged)
-seed 42 · `W = 0.01·N(0,1)` · `b = 0` · learning rate `0.01`.
+## Settings
+seed 42 · `W = 0.01·N(0,1)` · `b = 0` (from quantiota/Arxiv) · learning rate = time step `Δt = 0.005` · 400 passes.
 
 ## Figures (functions in the file)
 - `table(digit)` — the distinct geodesics discovered, with pass range and length.

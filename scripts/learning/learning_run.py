@@ -2,7 +2,9 @@
 The learning run on the Riemannian Neural Field.
 
 The field is defined first: 3,375 nodes, each with its neurons from the density, the weights on the edges,
-and h = 0 everywhere. One image enters at the density maximum and travels along the geodesic; each pass the
+and h = 0 everywhere. Before the first pass, the image activates the first cell: it passes once through the start
+node (the density maximum) and its decisions are kept; no entropy yet, so the first geodesic is density and space
+only. Then the image travels along the geodesic; each pass the
 nodes on the path compute z = W X + b and D = sigma(z), the entropy h = -(1/ln2) z . dD enters the metric,
 the edge weights change, and the geodesic is recomputed. One image per learning; ten digits.
 
@@ -11,7 +13,8 @@ a weight block is created the first time its edge is used and kept afterwards, a
 and persists. The field is built continually. The path settles (K*) once it stops changing. See README.md.
 
 Geometry  : Riemannian-Neural-Fields/scripts (edges, density part drho, space part; entropy part = H_j - H_i).
-Algorithm : quantiota/Arxiv (seed 42, W = 0.01 N(0,1), b = 0, lr = 0.01, update with the dD term).
+Algorithm : quantiota/Arxiv (seed 42, W = 0.01 N(0,1), b = 0, update with the dD term);
+            learning rate = time step dt = 0.005, 400 passes (the length of the geodesic converges).
 Passing   : one W block per edge and direction, receiver x sender.
 
     /opt/venv/bin/python learning_run.py            # digit 0, pass by pass
@@ -33,8 +36,8 @@ SCRIPTS = os.path.join(HERE, "..")
 LN2 = np.log(2.0)
 
 SEED = 42
-K_PASSES = 200                    # how many passes the learning runs
-LR = 0.01
+K_PASSES = 400                    # how many passes the learning runs: the length converges
+LR = 0.005                        # the learning rate, the time step dt (tau = dt K)
 START_XYZ = (13, 12, 12)          # the density maximum (Paper III, 8.6)
 THRESHOLD = 60                    # the end: the nearest node with at most this many neurons
 IMAGE_DIM = 784
@@ -148,6 +151,11 @@ def run(digit, verbose=True):
     image = load_image(digit)
     field = Field(n_node, start)
     H = np.zeros(len(V))
+
+    # The activation of the first cell: the image passes once through the start node; its decisions are kept as
+    # the first D of that cell. No entropy yet (no previous D), so the first geodesic is density and space only.
+    W0, b0 = field.w_edge(-1, start), field.bias(start)
+    field.D_prev[start] = torch.sigmoid(W0 @ image + b0).detach().clone()
 
     # The RNF: at every pass the entropy field builds the metric, the metric gives the geodesic, the learning
     # runs along it, and the new entropy reshapes the field (Paper III 8.6). The architecture is the path. When
@@ -265,22 +273,24 @@ def animate_paths(digit, max_frames=60):
             rows[-1][2] = k
         else:
             rows.append([key, k, k])
+    # one frame size and one entropy scale for all the geodesics, so the animations compare
+    nmax = max(len(key) for key, _, _ in rows)
+    ymin = min(float(H_hist[k][p]) for key, k0, k1 in rows for k in range(k0, k1 + 1) for p in key)
+    ymin = ymin * 1.05 if ymin < 0 else -1.0
     for i, (key, k0, k1) in enumerate(rows):
         path = list(key)
         labels = [str(tuple(int(c) for c in V[p])) for p in path]
         x = list(range(1, len(path) + 1))
         allk = list(range(k0, k1 + 1))
         frames = allk if len(allk) <= max_frames else allk[:: max(1, len(allk) // max_frames)]
-        ymin = min(min(float(H_hist[k][p]) for p in path) for k in frames)
-        ymin = ymin * 1.05 if ymin < 0 else -1.0
-        fig, ax = plt.subplots(figsize=(max(7, 0.7 * len(path)), 6))
+        fig, ax = plt.subplots(figsize=(max(7, 0.7 * nmax), 6))
         bars = ax.bar(x, [0.0] * len(path), color="#ff6b9d", width=0.7)
-        ax.set_xlim(0.5, len(path) + 0.5); ax.set_ylim(ymin, 5)
+        ax.set_xlim(0.5, nmax + 0.5); ax.set_ylim(ymin, 0)                 # the entropy is never positive
         ax.axhline(0, color="#333", lw=0.8)
         ax.set_ylabel("accumulated entropy  H  at the node (bits)"); ax.set_xlabel("node along this geodesic")
         ax.set_xticks(x); ax.set_xticklabels(labels, rotation=45, ha="right", fontsize=7)
         ax.grid(alpha=0.3, axis="y")
-        title = ax.set_title("")
+        title = ax.set_title(f"digit {digit}: geodesic {i+1} ({len(path)} nodes, passes {k0}-{k1})  —  K={k1}")
 
         def update(k, path=path, bars=bars, i=i, k0=k0, k1=k1):
             for b, p in zip(bars, path):
