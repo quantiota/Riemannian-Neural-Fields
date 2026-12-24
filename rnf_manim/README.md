@@ -1,6 +1,6 @@
 # Riemannian Neural Fields: the videos
 
-Twenty-four short videos (1920×1080, with music), from the foundations of SKA to the numerical computation of the
+Twenty-five short videos (1920×1080, with music), from the foundations of SKA to the numerical computation of the
 Riemannian Neural Field. Click a thumbnail to open the video.
 
 ### 1. The Trilogy
@@ -188,6 +188,14 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 <a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/RNFKnowledgeArchitecture_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/RNFKnowledgeArchitecture.jpg" alt="The Architecture Comes from Knowledge" width="480"></a>
 
 `RNFKnowledgeArchitecture_with_music.mp4` · 2:18
+
+### 25. The Learning on the Field
+
+*MNIST revisited: one image, one learning*
+
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/RNFLearningRun_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/RNFLearningRun.jpg" alt="The Learning on the Field" width="480"></a>
+
+`RNFLearningRun_with_music.mp4` · 5:32
 
 ---
 
