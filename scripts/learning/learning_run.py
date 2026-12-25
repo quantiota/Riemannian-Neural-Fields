@@ -485,7 +485,7 @@ def table(digit, neurons=False):
         else:
             rows.append([key, K, K, bits])
     ncol = max(len(k) for k, _, _, _ in rows)
-    header = ["passes K", "nodes"] + [f"node {i+1}" for i in range(ncol)] + ["length (bits)"]
+    header = ["passes K", "nodes"] + [f"node {i+1}" for i in range(ncol)] + ["length at the\nlast pass (bits)"]
     cells = []
     for key, k0, k1, bits in rows:
         line = [f"{k0}-{k1}" if k1 > k0 else f"{k0}", str(len(key))]
@@ -501,21 +501,21 @@ def table(digit, neurons=False):
     for line in cells:
         print("  " + " | ".join(c for c in line if True))
     # render it
-    fig, ax = plt.subplots(figsize=(1.3 + 1.05 * ncol, 0.5 + 0.42 * len(rows)))
+    fig, ax = plt.subplots(figsize=(1.3 + 1.6 * ncol, 0.8 + 0.75 * len(rows)))
     ax.axis("off")
     t = ax.table(cellText=cells, colLabels=header, loc="center", cellLoc="center")
-    t.auto_set_font_size(False); t.set_fontsize(8); t.scale(1, 1.3)
+    t.auto_set_font_size(False); t.set_fontsize(13); t.scale(1, 2.2)
     for c in range(len(header)):
-        t[0, c].set_facecolor("#0a1628"); t[0, c].set_text_props(color="white")
+        t[0, c].set_facecolor("#0a1628"); t[0, c].set_text_props(color="white"); t[0, c].set_height(1.7 * t[0, c].get_height())
     for r, row in enumerate(rows, start=1):
         t[r, 0].set_facecolor("#e9f3f7")
     end_node = tuple(int(c) for c in rows[-1][0][-1])
     what = "the neurons of each node" if neurons else "the node coordinates"
     ax.set_title(f"digit {digit}: the architectures discovered over the {len(per)} passes, {what} "
-                 f"(start {START_XYZ} -> end {end_node})", fontsize=11, pad=14)
+                 f"(start {START_XYZ} -> end {end_node})", fontsize=16, pad=14)
     fig.tight_layout()
     out = os.path.join(HERE, f"learning_table_digit{digit}{'_neurons' if neurons else ''}.png")
-    fig.savefig(out, dpi=130, bbox_inches="tight"); plt.close(fig)
+    fig.savefig(out, dpi=150, bbox_inches="tight"); plt.close(fig)
     print("wrote", out)
 
 

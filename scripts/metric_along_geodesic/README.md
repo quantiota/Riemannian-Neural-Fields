@@ -105,7 +105,8 @@ The front reaches the end nodes. Entropy at the nodes (bits):
 | 200 | 173.4 | 676 | (9,10,7) → (9,9,7) |
 | 250 – 399 | 137.8 → 129.5 | 470 | (10,11,9) → (10,11,8), (10,11,8) → (9,10,7) |
 
-**A second rise of the length.** The length falls to 179.6 bits at $K = 95$, rises again to 199.2 bits at
+**A second rise of the length** (the length at each pass: `../learning/learning_length_digit0.png`). The length
+falls to 179.6 bits at $K = 95$, rises again to 199.2 bits at
 $K = 163$ while the front crosses the last three nodes, then settles to 129.5 bits. Around $K$ = 155–162 the stretch
 passes from (10,11,8) → (9,10,7) to (9,10,7) → (9,9,7): the front crossing (9,10,7), as it crossed (13,13,13) in
 architecture 3 at $K$ ≈ 49. From $K$ ≈ 250 the profile hardly changes and the entropy share falls to 56%: the entropy

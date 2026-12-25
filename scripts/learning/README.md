@@ -77,6 +77,9 @@ converges to **129.5 bits** at `K=399` (the node count goes 18 → 11 as the lea
 seed 42 · `W = 0.01·N(0,1)` · `b = 0` (from quantiota/Arxiv) · learning rate = time step `Δt = 0.005` · 400 passes.
 
 ## Figures (functions in the file)
-- `table(digit)` — the distinct architectures discovered, with pass range, nodes and the length of their geodesic.
+- `table(digit)` — the distinct architectures discovered, with pass range, nodes and the length of their geodesic
+  at the last pass of the range (`learning_table_digit0.png`).
+- `length_per_pass.py` (separate script) — the length of the geodesic at each of the 400 passes, each range of passes
+  in its colour, a dashed line at each re-route (`learning_length_digit0.png`).
 - `animate_paths(digit)` — one animation per architecture: the entropy per node (columns) over the
   passes it is held.
