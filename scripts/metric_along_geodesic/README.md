@@ -1,0 +1,84 @@
+# The metric along the geodesic
+
+**The learning run, read through the metric.** The curvature of the manifold depends only on the metric, so the
+metric along the geodesic is studied first, pass by pass, on the learning run of `scripts/learning` (digit 0,
+image 1).
+
+Run (in `/opt/venv`, after `scripts/learning` runs; each script reruns the learning of digit 0):
+
+```
+/opt/venv/bin/python metric_along_geodesic.py                               # the 3 figures of the 8 geodesics
+/opt/venv/bin/python metric_one_architecture.py 4                           # every pass of architecture 4
+/opt/venv/bin/python metric_one_architecture.py 3 44 51                     # passes 44-51 of architecture 3
+```
+
+---
+
+## The quantity
+
+On each edge of the geodesic of pass $K$, the metric along the edge is known from the edge weight. With
+$\hat e = dx/|dx|$ the Euclidean unit vector of the edge:
+
+$$g(\hat e,\hat e) = \frac{\Delta s^2}{|dx|^2} = 1 + \frac{(H_j - H_i)^2}{|dx|^2} + \frac{(\nabla\rho\cdot dx)^2}{|dx|^2}$$
+
+space, entropy part, density part. $\hat e$ is not normalized in $g$: a unit tangent $T$ normalized in $g$ has
+$g(T,T) = 1$. $g(\hat e,\hat e)$ is the stretch the metric gives a unit Euclidean step along the edge.
+
+- **The field of pass $K$:** the geodesic of pass $K$ is chosen under the entropy field before the update of that
+  pass, `H_hist[K-1]` (0 at $K = 0$), the field whose edge weights Dijkstra used.
+- **The x-axis:** the length along the geodesic, in bits. Each edge spans its own
+  $\Delta s = |dx|\sqrt{g(\hat e,\hat e)}$, so a stretched edge is also wide.
+- **Check:** the summed $\Delta s$ equal the lengths of the learning run at every pass (difference 0.0 bits).
+
+## The figures
+
+| File | What it shows |
+|---|---|
+| `metric_along_geodesic_digit0.png` | 8 passes ($K = 0$, the six re-routes, $K = 399$), the three parts stacked, log scale |
+| `metric_along_geodesic_total_digit0.png` | the same 8 passes, one row each on the same length axis. Under each row, its nodes in 3D space |
+| `metric_along_geodesic_parts_digit0.png` | the same 8 rows, the density part and the entropy part coloured |
+| `metric_architecture{N}_K{a}-{b}_digit0.png` | one row per pass of architecture $N$: 1 ($K$ = 0–6), 2 (7–11), 3 (12–58, six pages of 8 passes), 4 (59–62), 5 (63–64), 6 (65–74) |
+
+Each row has its own vertical scale (0 and its maximum). Its label gives the pass, the nodes, the length and the
+entropy share (entropy part as a share of density part + entropy part).
+
+## The entropy front
+
+The entropy fills the nodes from the start node outward. The start node fills first and levels off near
+−154 bits; each node further along starts later. At $K = 399$:
+
+| node | (13,12,12) | (13,13,13) | (12,13,13) | (11,13,12) | (10,11,9) | (10,11,8) |
+|---|---|---|---|---|---|---|
+| $H$ (bits) | −154.5 | −138.7 | −130.4 | −129.2 | −106.2 | −89.9 |
+
+A node deposits entropy only while its decisions change ($dD \neq 0$), and the decisions of a node change only while
+the node before it is still learning. The metric sees only differences between neighbouring nodes, so the most
+stretched edge marks where the front is, not where the most entropy is.
+
+| Architecture | Passes | What the metric shows |
+|---|---|---|
+| 1 | 0–6 | density only; entropy share 0 → 0.3%; length 81.8 → 82.3 bits |
+| 2 | 7–11 | entropy on the first edge only, (13,12,12) → (12,12,11); share 0.4 → 7.2%; length 82.8 → 88.2 bits |
+| 3 | 12–58 | the front at the start node: first edge (13,12,12) → (13,13,13) up to 6,229 ($K = 34$); share 15 → 93%; then the front crosses (13,13,13) and the second edge takes over |
+| 4–6 | 59–74 | the front on (13,13,13) → (12,13,13), falling from 4,271 to 2,036; share 92 → 83%; length 200.0 → 188.4 bits |
+| 7 | 75–399 | the stretch leaves that edge (1,906 at $K = 75$, under 200 at $K = 399$); the density is about half of each edge again; 129.5 bits |
+
+## Architecture 3
+
+| Observable | Pass |
+|---|---|
+| maximum on the first edge (6,229) | 34 |
+| maximum length (202.3 bits) | 52 |
+| maximum on the second edge (4,353) | 57 |
+| architecture change | 59 |
+
+**Same length, different geometry.** At $K = 48$ and $K = 56$ the architecture is the same, the length is the same
+(201.6 bits) and the entropy share almost the same (92.1%, 92.3%), but the stretch has moved:
+
+| $K$ | first edge | second edge |
+|---|---|---|
+| 48 | 3,175 | 2,749 |
+| 56 | 1,590 | 4,335 |
+
+Neither the length nor the entropy share separates the two passes. The metric profile does. The curvature is built from how the metric changes from edge to edge: a curvature of the learning must
+separate $K = 48$ from $K = 56$.
