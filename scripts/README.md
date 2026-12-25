@@ -10,12 +10,13 @@ writes its result (an `.npz`) that the next stage reads; the learning run reads 
 | `metric/` | the Riemannian metric at each node and the length Δs of every edge, in bits |
 | `path/` | the geodesic: Dijkstra on the edge weights |
 | `learning/` | the learning run — the entropy field builds the metric, the geodesic re-routes, and the architecture is discovered |
+| `metric_along_geodesic/` | the metric along the geodesic at every pass of the learning run: its space, density and entropy parts |
 
 ## Environment — the AI Agent Lab
 
 The scripts run in the AI Agent Lab (code-server container), with two Pythons: the **system Python**
 (`/usr/bin/python3`) for `FEniCS` + `pydec` (the `mesh/` scripts), and **`/opt/venv`** for `noise`,
-PyTorch, NumPy, SciPy and matplotlib (`simplex_noise/`, `metric/`, `path/`, `learning/`; `metric/`
+PyTorch, NumPy, SciPy and matplotlib (`simplex_noise/`, `metric/`, `path/`, `learning/`, `metric_along_geodesic/`; `metric/`
 also calls the system Python for pydec).
 
 **What you must do** — a freshly recreated lab stack does **not** yet carry the RNF additions (see the top [`README.md`](../README.md) § Environment). Add to `docker/vscode/Dockerfile`, before the Python virtual environment:
