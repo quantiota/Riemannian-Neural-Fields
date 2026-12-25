@@ -179,7 +179,7 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 <a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/RNFCurvature_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/RNFCurvature.jpg" alt="The Curvature of Learning" width="480"></a>
 
-`RNFCurvature_with_music.mp4` · 6:32
+`RNFCurvature_with_music.mp4` · 6:33
 
 ### 25. The Libraries of the Riemannian Neural Field
 
