@@ -300,7 +300,7 @@ def animate_paths(digit, max_frames=60):
 
         anim = animation.FuncAnimation(fig, update, frames=frames, interval=350, blit=False)
         fig.tight_layout()
-        out = os.path.join(HERE, f"learning_anim_architecture{i+1}_digit{digit}.gif")
+        out = os.path.join(HERE, f"learning_anim_architecture{i+1}_K{k0}-{k1}_digit{digit}.gif")
         anim.save(out, writer=animation.PillowWriter(fps=3)); plt.close(fig)
         print(f"wrote {out}  (architecture {i+1}: {len(path)} nodes, passes {k0}-{k1})")
 
