@@ -82,8 +82,8 @@ stretched edge marks where the front is, not where the most entropy is.
 | 48 | 3,175 | 2,749 |
 | 56 | 1,590 | 4,335 |
 
-Neither the length nor the entropy share separates the two passes. The metric profile does. The curvature is built from how the metric changes from edge to edge: a curvature of the learning must
-separate $K = 48$ from $K = 56$.
+Neither the length nor the entropy share separates the two passes. The metric profile does. Different metric profiles do not by themselves imply different curvatures. Whether the
+curvature separates $K = 48$ from $K = 56$ is a question for the curvature computation.
 
 ## Architecture 7
 
