@@ -19,7 +19,7 @@ Learning thus emerges as a structured flow through this non-uniform field, conti
 
 ### Riemannian Neural Fields Explained
 
-Twenty-five short videos, from the foundations of SKA to the numerical computation of the Riemannian Neural Field: **[watch the videos](rnf_manim/)**.
+Twenty-six short videos, from the foundations of SKA to the numerical computation of the Riemannian Neural Field: **[watch the videos](rnf_manim/)**.
 
 <a href="rnf_manim/"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/SKATrilogyVideo.jpg" alt="Riemannian Neural Fields Explained" width="480"></a>
 
@@ -136,7 +136,7 @@ This repository provides:
 - Implementation scripts for the metric and the edge weights (`scripts/metric/`): the Riemannian metric at every node of the 3D mesh, and the weight of each of its 21,014 edges (its length on the manifold, in bits), with their checks  
 - Implementation scripts for the shortest path (`scripts/path/`): Dijkstra on the weighted 3D mesh, from the seed to the density maximum (14 nodes, 87.2 bits), with its checks; and the entropy and density profiles along the path  
 - The metric along the geodesic (`scripts/metric_along_geodesic/`): the metric on each edge of the geodesic at every pass of the learning run, its space, density and entropy parts, and the entropy front  
-- Videos (`rnf_manim/`): twenty-five short videos, from the foundations of SKA to the numerical computation of the Riemannian Neural Field  
+- Videos (`rnf_manim/`): twenty-six short videos, from the foundations of SKA to the numerical computation of the Riemannian Neural Field  
 - Notes (`notes/`): the notes behind the implementation (entropy and dimension, knowledge speed, learning cost)  
 - Reference documents (`doc/`): FEniCS, pydec and Riemannian geometry  
 - The foundational papers (`foundational_papers/`)
