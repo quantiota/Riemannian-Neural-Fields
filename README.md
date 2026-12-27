@@ -5,7 +5,7 @@
   <a href="https://www.amazon.com/dp/B0HQJR3PY7"><img src="https://raw.githubusercontent.com/quantiota/Kindle-SKA-Labs/main/assets/ska-series-banner.jpg" alt="Foundations of Structured Knowledge Accumulation — the textbook series" width="100%"></a>
 </p>
 
-<p align="center"><b>Foundations of Structured Knowledge Accumulation</b> — Parts I–IV on Kindle· <a href="https://www.amazon.com/dp/B0HQJR3PY7?binding=kindle_edition&ref=clp_series&plpRedirect=mhFallback">See the series on Amazon</a></p>
+<p align="center"><b>Foundations of Structured Knowledge Accumulation</b> — Parts I–IV on Kindle <a href="https://www.amazon.com/dp/B0HQJR3PY7?binding=kindle_edition&ref=clp_series&plpRedirect=mhFallback">See the series on Amazon</a></p>
 
 ### Overview
 **Structured Knowledge Accumulation (SKA)** is a forward-only learning framework that models intelligence as the continuous organization of information over space and time.  
@@ -135,9 +135,10 @@ This repository provides:
 - Implementation scripts for the neuron density and its gradient (`scripts/simplex_noise/`): the continuous Simplex-noise density and the density gradient in 3D, 4D and 5D, with their checks  
 - Implementation scripts for the metric and the edge weights (`scripts/metric/`): the Riemannian metric at every node of the 3D mesh, and the weight of each of its 21,014 edges (its length on the manifold, in bits), with their checks  
 - Implementation scripts for the shortest path (`scripts/path/`): Dijkstra on the weighted 3D mesh, from the seed to the density maximum (14 nodes, 87.2 bits), with its checks; and the entropy and density profiles along the path  
+- The learning run (`scripts/learning/`): one image enters the field, the geodesic is recomputed at every pass, and the architecture is discovered (digit 0: 7 architectures, 400 passes, 129.5 bits)  
 - The metric along the geodesic (`scripts/metric_along_geodesic/`): the metric on each edge of the geodesic at every pass of the learning run, its space, density and entropy parts, and the entropy front  
 - Videos (`rnf_manim/`): twenty-six short videos, from the foundations of SKA to the numerical computation of the Riemannian Neural Field  
-- Notes (`notes/`): the notes behind the implementation (entropy and dimension, knowledge speed, learning cost)  
+- Notes (`notes/`): the notes behind SKA (the entropy, the forward-only learning, the learning duality, the three laws of intelligence, the neuron density)  
 - Reference documents (`doc/`): FEniCS, pydec and Riemannian geometry  
 - The foundational papers (`foundational_papers/`)
 
