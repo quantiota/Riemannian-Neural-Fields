@@ -5,7 +5,7 @@
   <a href="https://www.amazon.com/dp/B0HQJR3PY7"><img src="https://raw.githubusercontent.com/quantiota/Kindle-SKA-Labs/main/assets/ska-series-banner.jpg" alt="Foundations of Structured Knowledge Accumulation — the textbook series" width="100%"></a>
 </p>
 
-<p align="center"><b>Foundations of Structured Knowledge Accumulation</b> — Parts I–IV on Kindle· <a href="https://www.amazon.com/dp/B0HQJR3PY7">See the series on Amazon</a></p>
+<p align="center"><b>Foundations of Structured Knowledge Accumulation</b> — Parts I–IV on Kindle· <a href="https://www.amazon.com/dp/B0HQJR3PY7?binding=kindle_edition&ref=clp_series&plpRedirect=mhFallback">See the series on Amazon</a></p>
 
 ### Overview
 **Structured Knowledge Accumulation (SKA)** is a forward-only learning framework that models intelligence as the continuous organization of information over space and time.  
