@@ -2,7 +2,7 @@
 
 
 <p align="center">
-  <a href="https://www.amazon.com/dp/B0HQJR3PY7"><img src="https://raw.githubusercontent.com/quantiota/Kindle-SKA-Labs/main/assets/ska-series-banner.jpg" alt="Foundations of Structured Knowledge Accumulation — the textbook series" width="100%"></a>
+  <img src="assets/manifold.png" alt="Riemannian Neural Field: the manifold as a mesh of triangles" width="100%">
 </p>
 
 <p align="center"><b>Foundations of Structured Knowledge Accumulation</b> — Parts I–IV on Kindle <a href="https://www.amazon.com/dp/B0HQJR3PY7?binding=kindle_edition&ref=clp_series&plpRedirect=mhFallback">See the series on Amazon</a></p>
