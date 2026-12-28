@@ -17,9 +17,10 @@ The 3D implementation is in [`../scripts/`](../scripts/). This folder extends it
 
 Each learning run prints the field, then the geodesic each time the architecture changes (its nodes and its length in bits), and saves `learning_{D}d_digit0.npz` beside the script. For each of the 400 passes, the file holds the nodes of the architecture, the length of the geodesic, and the density and entropy parts of the metric on each edge.
 
-The image is drawn from this file, after the run: the length of the geodesic at each pass, one colour per architecture.
+Two images are drawn from this file, after the run: the table of the architectures (their passes, their nodes, the length of the geodesic), and the length of the geodesic at each pass, one colour per architecture.
 
 ```bash
+/opt/venv/bin/python architecture_table_nd.py 7   # -> learning_7d/learning_table_7d_digit0.png
 /opt/venv/bin/python length_per_pass_nd.py 7      # -> learning_7d/learning_length_7d_digit0.png
 ```
 
