@@ -1,7 +1,15 @@
 # Study / development scripts under scripts/learning — kept local, not published
+# Python cache
+__pycache__/
+*.pyc
+
+# Study / development scripts under scripts/learning — kept local, not published
 scripts/learning/equiv.py
 scripts/learning/variants.py
 scripts/learning/variants_log.npz
 scripts/learning/split.py
 scripts/learning/perstep.py
-__pycache__/
+
+# High dimension: the compiled C code and the results of the runs — not published
+*.so
+high_dimension/*/*.npz
