@@ -53,3 +53,5 @@ getfem==5.6
 ```
 
 The 6D and 7D runs also need `gcc`: the command is in the README of each folder.
+
+**Hardware used:** an Ubuntu workstation with 44 vCPU and 64 GB of memory.
