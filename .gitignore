@@ -1,4 +1,3 @@
-# Study / development scripts under scripts/learning — kept local, not published
 # Python cache
 __pycache__/
 *.pyc
@@ -13,3 +12,4 @@ scripts/learning/perstep.py
 # High dimension: the compiled C code and the results of the runs — not published
 *.so
 high_dimension/*/*.npz
+high_dimension/*/*.png

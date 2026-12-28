@@ -13,6 +13,16 @@ The 3D implementation is in [`../scripts/`](../scripts/). This folder extends it
 /opt/venv/bin/python mesh/entropy_gradient_nd.py 5       # the scalar field and its gradient in 5D, with the checks
 ```
 
+## The output
+
+Each learning run prints the field, then the geodesic each time the architecture changes (its nodes and its length in bits), and saves `learning_{D}d_digit0.npz` beside the script. For each of the 400 passes, the file holds the nodes of the architecture, the length of the geodesic, and the density and entropy parts of the metric on each edge.
+
+The image is drawn from this file, after the run: the length of the geodesic at each pass, one colour per architecture.
+
+```bash
+/opt/venv/bin/python length_per_pass_nd.py 7      # -> learning_7d/learning_length_7d_digit0.png
+```
+
 ## The entropy gradient in the learning run
 
 The learning scripts use the entropy difference $H_j - H_i$ between two neighbouring nodes, as in 3D. The entropy field is linear on each simplex, so this difference is exactly the entropy gradient along the edge:
