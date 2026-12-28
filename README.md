@@ -125,6 +125,8 @@ and to `docker/vscode/requirements.txt` (`torch`, `numpy` and `scipy` are alread
 noise @ git+https://github.com/quantiota/noise.git@simplex5d
 ```
 
+For the scalar field and its gradient in 4D to 7D, add also `getfem==5.6`: see [`high_dimension/`](high_dimension/).
+
 
 
 
@@ -137,6 +139,7 @@ This repository provides:
 - Implementation scripts for the shortest path (`scripts/path/`): Dijkstra on the weighted 3D mesh, from the seed to the density maximum (14 nodes, 87.2 bits), with its checks; and the entropy and density profiles along the path  
 - The learning run (`scripts/learning/`): one image enters the field, the geodesic is recomputed at every pass, and the architecture is discovered (digit 0: 7 architectures, 400 passes, 129.5 bits)  
 - The metric along the geodesic (`scripts/metric_along_geodesic/`): the metric on each edge of the geodesic at every pass of the learning run, its space, density and entropy parts, and the entropy front  
+- The implementation in high dimension (`high_dimension/`): the learning run in 4D, 5D, 6D and 7D, and the scalar field and its gradient with GetFEM, with their checks  
 - Videos (`rnf_manim/`): twenty-six short videos, from the foundations of SKA to the numerical computation of the Riemannian Neural Field  
 - Notes (`notes/`): the notes behind SKA (the entropy, the forward-only learning, the learning duality, the three laws of intelligence, the neuron density)  
 - Reference documents (`doc/`): FEniCS, pydec and Riemannian geometry  
@@ -149,7 +152,7 @@ This repository provides:
 
 ### Status
 - **Phase 1:** Theoretical formulation [(completed)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7734302) 
-- **Phase 2:** Implementation scripts: mesh, fields, metric and shortest path in 3D, density in 3D–5D, and the learning run (completed)
+- **Phase 2:** Implementation scripts: mesh, fields, metric and shortest path in 3D, density in 3D–7D, and the learning run in 3D–7D (completed)
 - **Phase 3**  Framework validation with [Universal Language Manifold](https://github.com/quantiota/Universal-Language-Manifold) (planned for 2027)
 - **Phase 4:** Cross-domain applications (planned for 2027)
 
@@ -173,6 +176,3 @@ No redistribution, reproduction, or modification is permitted without prior writ
 permission from **Bouarfa Mahi | Quantiota**.
 
 Free for academic and non-commercial use with attribution, no derivative works.
-
-
-> *This repository represents a new direction in geometric AI: learning not as optimization, but as the natural flow of knowledge through structured information space with non-homogeneous neuron density and evolving geometry.*
