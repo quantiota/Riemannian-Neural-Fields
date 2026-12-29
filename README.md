@@ -170,12 +170,10 @@ Quantiota Research Lab
 
 ## License Notice
 
-This repository and its contents are licensed under a **Creative Commons Attribution–NonCommercial–NoDerivatives 4.0 International License**.
+This repository is licensed under a **Creative Commons Attribution–NonCommercial–NoDerivatives 4.0 International License** (CC BY-NC-ND 4.0): https://creativecommons.org/licenses/by-nc-nd/4.0/
 
-No redistribution, reproduction, or modification is permitted without prior written
-permission from **Bouarfa Mahi | Quantiota**.
-
-Free for academic and non-commercial use with attribution, no derivative works.
+Files that carry their own licence, such as third-party code, remain under that licence.
+Any use beyond this licence, including commercial use and modified versions, requires prior written consent from **Bouarfa Mahi | Quantiota**.
 
 
 > *This repository represents a new direction in geometric AI: learning not as optimization, but as the natural flow of knowledge through structured information space with non-homogeneous neuron density and evolving geometry.*
