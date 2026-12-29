@@ -142,7 +142,6 @@ This repository provides:
 - The implementation in high dimension (`high_dimension/`): the learning run in 4D, 5D, 6D and 7D, and the scalar field and its gradient with GetFEM, with their checks  
 - Videos (`rnf_manim/`): twenty-six short videos, from the foundations of SKA to the numerical computation of the Riemannian Neural Field  
 - Notes (`notes/`): the notes behind SKA (the entropy, the forward-only learning, the learning duality, the three laws of intelligence, the neuron density)  
-- Reference documents (`doc/`): FEniCS, pydec and Riemannian geometry  
 - The foundational papers (`foundational_papers/`)
 
 
