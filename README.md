@@ -19,7 +19,7 @@ Learning thus emerges as a structured flow through this non-uniform field, conti
 
 ### Riemannian Neural Fields Explained
 
-Twenty-six short videos, from the foundations of SKA to the numerical computation of the Riemannian Neural Field: **[watch the videos](rnf_manim/)**.
+Short videos, from the foundations of SKA to the numerical computation of the Riemannian Neural Field: **[watch the videos](rnf_manim/)**.
 
 <a href="rnf_manim/"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/SKATrilogyVideo.jpg" alt="Riemannian Neural Fields Explained" width="480"></a>
 
@@ -140,8 +140,9 @@ This repository provides:
 - The learning run (`scripts/learning/`): one image enters the field, the geodesic is recomputed at every pass, and the architecture is discovered (digit 0: 7 architectures, 400 passes, 129.5 bits)  
 - The metric along the geodesic (`scripts/metric_along_geodesic/`): the metric on each edge of the geodesic at every pass of the learning run, its space, density and entropy parts, and the entropy front  
 - The implementation in high dimension (`high_dimension/`): the learning run in 4D, 5D, 6D and 7D, and the scalar field and its gradient with GetFEM, with their checks  
-- Videos (`rnf_manim/`): twenty-six short videos, from the foundations of SKA to the numerical computation of the Riemannian Neural Field  
+- Videos (`rnf_manim/`): short videos, from the foundations of SKA to the numerical computation of the Riemannian Neural Field  
 - Notes (`notes/`): the notes behind SKA (the entropy, the forward-only learning, the learning duality, the three laws of intelligence, the neuron density)  
+- Reference documents (`doc/`): FEniCS, pydec and Riemannian geometry  
 - The foundational papers (`foundational_papers/`)
 
 
