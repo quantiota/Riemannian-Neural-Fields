@@ -1,6 +1,6 @@
 # Riemannian Neural Fields: the videos
 
-Twenty-seven short videos (1920×1080, with music), from the foundations of SKA to the numerical computation of the
+Twenty-eight short videos (1920×1080, with music), from the foundations of SKA to the numerical computation of the
 Riemannian Neural Field. Click a thumbnail to open the video.
 
 ### 1. The Trilogy
@@ -205,7 +205,15 @@ Riemannian Neural Field. Click a thumbnail to open the video.
 
 `RNFKnowledgeArchitecture_with_music.mp4` · 2:18
 
-### 27. Resonance on the Manifold
+### 27. The Spatial Meaning of SKA Entropy
+
+*Why the learning architecture converges*
+
+<a href="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/RNFSpatialEntropy_with_music.mp4"><img src="https://quantiota.github.io/Riemannian-Neural-Fields/rnf_manim/thumbnails/RNFSpatialEntropy.jpg" alt="The Spatial Meaning of SKA Entropy" width="480"></a>
+
+`RNFSpatialEntropy_with_music.mp4` · 3:50
+
+### 28. Resonance on the Manifold
 
 *How a manifold answers a signal*
 
